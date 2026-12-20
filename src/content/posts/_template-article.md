@@ -4,7 +4,7 @@
 title: A headline that makes the argument
 description: One sentence that says what the piece argues. Shown on the home page, in search results and in RSS.
 date: 2026-12-20
-section: work      # work | curiosities | fiction-poetry
+section: work      # work | curiosities | creative
 tags: [ai, gtm]    # topics: cosmology, soccer, politics, horology, finance, poker...
 kind: op-ed        # essay | op-ed | note
 featured: false    # true pins it to the Featured slot on the home page

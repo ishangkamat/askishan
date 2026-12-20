@@ -1,6 +1,6 @@
 # askishan.com
 
-Ishan's personal site, a public whiteboard in three sections: **Work** (AI, tech, GTM), **Curiosities** (cosmology, soccer, politics, horology, finance, poker...) and **Fiction & Poetry**. Built with [Astro](https://astro.build) and served as a static site on Cloudflare Workers.
+Ishan's public-facing journal, in three sections: **Work** (tech, AI, marketing), **Curiosities** (politics, finance, poker, chess, soccer, cosmology...) and **Creative** (short fiction, flash fiction, poetry). Built with [Astro](https://astro.build) and served as a static site on Cloudflare Workers.
 
 ## Writing a post
 
@@ -12,7 +12,7 @@ Ishan's personal site, a public whiteboard in three sections: **Work** (AI, tech
 3. Fill in the front matter:
    - `title`, `description` (one-sentence dek; optional for poems, which show their first line instead)
    - `date` (YYYY-MM-DD), optional `updated`
-   - `section`: `work`, `curiosities` or `fiction-poetry` (exactly one)
+   - `section`: `work`, `curiosities` or `creative` (exactly one)
    - `tags`: topics, e.g. `[cosmology, soccer]`
    - `kind`: `essay`, `op-ed`, `note`, `story` or `poem`. Stories and poems get their own quieter layouts.
    - `featured: true` pins the piece to the home page's Featured slot (newest featured wins; otherwise the newest post).
@@ -26,7 +26,7 @@ Other things to edit:
 - Name, tagline, contact email and links: `src/consts.ts`
 - About page (bio, jobs, "Now" card, snapshots): `src/pages/about.astro`
 - Photos: `public/images/`. Logo and favicons: `public/mark.svg`, `public/mark-dark.svg`, `public/favicon*`. Link-preview image: `public/og.png`.
-- Design ("Kitchen Table"): colors, fonts and shared pieces in `src/styles/global.css`. Section accents are `--accent-work`, `--accent-curiosities`, `--accent-fiction-poetry`; anything inside an element with `data-section` gets `--section-accent`. Light and dark themes follow the visitor's system setting, with a toggle in the header.
+- Design ("Kitchen Table"): colors, fonts and shared pieces in `src/styles/global.css`. Section accents are `--accent-work`, `--accent-curiosities`, `--accent-creative`; anything inside an element with `data-section` gets `--section-accent`. Light and dark themes follow the visitor's system setting, with a toggle in the header.
 - In articles, `<mark>text</mark>` highlights a phrase and `<p class="note">...</p>` adds a handwritten margin note.
 
 ## Running locally
