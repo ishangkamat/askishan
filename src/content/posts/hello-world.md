@@ -2,6 +2,7 @@
 title: Hello, world
 description: Why I started this site and what you can expect to find here.
 date: 2026-12-20
+section: work
 tags: [meta]
 kind: note
 ---

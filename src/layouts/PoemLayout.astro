@@ -1,0 +1,41 @@
+---
+// Poem layout: narrow column, light Fraunces, line breaks kept as written.
+// Each line of the Markdown is a line of the poem; a blank line starts a stanza.
+import BaseLayout from './BaseLayout.astro';
+import PostTags from '../components/PostTags.astro';
+import PostHeadMeta from '../components/PostHeadMeta.astro';
+import MoreNav from '../components/MoreNav.astro';
+import HandNote from '../components/HandNote.astro';
+import { shortDate, teaser, type Post } from '../lib/posts';
+import { sectionHref } from '../lib/sections';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { title, date, tags, section, note, draft } = post.data;
+const year = date.getUTCFullYear();
+---
+
+<BaseLayout title={title} description={teaser(post)} type="article" section={section} mainClass="poem-main">
+  <PostHeadMeta slot="head" post={post} />
+  <article class="poem">
+    <a class="pill" href={sectionHref(section)}><span class="dot"></span>A poem{draft && ' · draft'}</a>
+    <h1 class="fr">{title}</h1>
+    <p class="hw date"><time datetime={date.toISOString()}>{shortDate(date)} {year}</time></p>
+    <div class="fr poem-body">
+      <slot />
+    </div>
+    {note && <HandNote text={note} />}
+    {tags.length > 0 && <div class="tags"><PostTags tags={tags} /></div>}
+    <MoreNav post={post} label="More poems" />
+  </article>
+</BaseLayout>
+
+<style>
+  .poem { max-width: var(--measure-poem); margin: 0 auto; padding: 40px 20px 28px; }
+  .pill { background: transparent; }
+  h1 { margin: 18px 0 6px; font-size: 48px; font-style: italic; font-weight: 560; line-height: 1.02; letter-spacing: -.015em; }
+  .date { margin: 0 0 36px; font-size: 23px; color: var(--mu); }
+  .poem-body { font-size: 19px; font-weight: 340; line-height: 1.66; font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 18; }
+  .poem-body :global(p) { margin: 0 0 1.45em; white-space: pre-line; }
+  .tags { margin: 8px 0 28px; }
+</style>

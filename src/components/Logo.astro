@@ -1,0 +1,22 @@
+---
+// "ask Ishan" lockup: the underlined-I mark plus the wordmark as live text.
+interface Props { size?: number }
+const { size = 38 } = Astro.props;
+---
+
+<a class="logo" href="/" aria-label="Ask Ishan, home">
+  <img class="mark light-only" src="/mark.svg" alt="" width={size} height={size} />
+  <img class="mark dark-only" src="/mark-dark.svg" alt="" width={size} height={size} />
+  <span class="word" aria-hidden="true"><span class="hw ask">ask</span><span class="fr name">Ishan</span></span>
+</a>
+
+<style>
+  .logo { display: flex; align-items: center; gap: 11px; }
+  .logo:hover { text-decoration: none; }
+  .word { display: flex; align-items: baseline; gap: 6px; }
+  .ask { font-size: 27px; font-weight: 600; color: var(--accent-curiosities); }
+  .name { font-size: 28px; font-weight: 650; letter-spacing: -.01em; }
+  .dark-only { display: none; }
+  :global([data-theme='dark']) .dark-only { display: block; }
+  :global([data-theme='dark']) .light-only { display: none; }
+</style>

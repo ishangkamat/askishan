@@ -1,16 +1,22 @@
 ---
 import { AUTHOR } from '../consts';
-const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
-  <div class="wrap">
-    <p>&copy; {year} {AUTHOR}. Opinions are my own. <a href="/rss.xml">Subscribe via RSS</a>.</p>
+<footer class="site-footer wrap">
+  <div class="inner">
+    <p class="hw sign">thanks for reading — {AUTHOR}</p>
+    <nav aria-label="Footer">
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/posts/">Archive</a>
+      <a href="/rss.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
 <style>
-  .site-footer { border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
-  .site-footer p { margin: 1.5rem 0 2rem; }
-  .site-footer a { color: inherit; }
+  .inner { border-top: 1.5px dashed var(--ru); padding: 28px 0 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; font-size: 15px; color: var(--mu); }
+  .sign { margin: 0; font-size: 28px; color: var(--ink); }
+  nav { display: flex; gap: 20px; }
+  nav a { color: var(--mu); padding: 10px 0; }
 </style>

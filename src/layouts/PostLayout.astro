@@ -1,53 +1,57 @@
 ---
+// Article layout: essays, op-eds and notes in Work and Curiosities.
 import BaseLayout from './BaseLayout.astro';
-import { formatDate, kindLabel, readingTime, tagSlug, type Post } from '../lib/posts';
+import PostTags from '../components/PostTags.astro';
+import PostHeadMeta from '../components/PostHeadMeta.astro';
+import MoreNav from '../components/MoreNav.astro';
+import { kindLabel, longDate, minutes, teaser, type Post } from '../lib/posts';
+import { getSection, sectionHref } from '../lib/sections';
 import { AUTHOR } from '../consts';
 
 interface Props { post: Post }
 const { post } = Astro.props;
-const { title, description, date, updated, tags, kind } = post.data;
+const { title, date, updated, tags, kind, section, draft } = post.data;
+const description = teaser(post);
+const mins = minutes(post.body);
 ---
 
-<BaseLayout title={title} description={description} type="article">
-  <Fragment slot="head">
-    <meta property="article:published_time" content={date.toISOString()} />
-    {updated && <meta property="article:modified_time" content={updated.toISOString()} />}
-    <meta name="author" content={AUTHOR} />
-  </Fragment>
-  <article>
-    <header class="post-header">
-      <div class="kind">{kindLabel[kind]}</div>
-      <h1>{title}</h1>
-      <p class="dek">{description}</p>
-      <div class="meta">
-        <span>By {AUTHOR}</span>
-        <span>&middot; <time datetime={date.toISOString()}>{formatDate(date)}</time></span>
-        {updated && <span>&middot; Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></span>}
-        <span>&middot; {readingTime(post.body)}</span>
-      </div>
-    </header>
-    <div class="prose">
-      <slot />
+<BaseLayout title={title} description={description} type="article" section={section} mainClass="article-main">
+  <PostHeadMeta slot="head" post={post} />
+  <article class="article">
+    <a class="pill" href={sectionHref(section)}><span class="dot"></span>{getSection(section).label} · {kindLabel[kind]}{draft && ' · draft'}</a>
+    <h1 class="fr">{title}</h1>
+    {description && <p class="dek">{description}</p>}
+    <div class="byline">
+      <img src="/images/ishan-avatar.jpg" alt="" width="48" height="48" />
+      <p>
+        <span class="author">{AUTHOR}</span><br />
+        <time datetime={date.toISOString()}>{longDate(date)}</time> · {mins} minute read
+        {updated && <> · updated <time datetime={updated.toISOString()}>{longDate(updated)}</time></>}
+      </p>
     </div>
-    {tags.length > 0 && (
-      <footer class="post-footer">
-        <ul class="tags">
-          {tags.map((tag) => <li><a href={`/tags/${tagSlug(tag)}/`}>#{tag}</a></li>)}
-        </ul>
-      </footer>
-    )}
+    <div class="prose article-body">
+      <slot />
+      <p class="hw signoff" aria-hidden="true">— I.</p>
+    </div>
+    {tags.length > 0 && <div class="tags"><PostTags tags={tags} /></div>}
+    <div class="more"><MoreNav post={post} label="More essays" /></div>
   </article>
-  <p class="back"><a href="/posts/">&larr; All writing</a></p>
 </BaseLayout>
 
 <style>
-  .post-header { margin-bottom: 2.5rem; }
-  .post-header h1 { font-size: 2.5rem; margin-top: 0.4rem; }
-  .dek { font-size: 1.3rem; color: var(--muted); margin: 0 0 1rem; line-height: 1.4; }
-  .prose :global(p:first-child) { margin-top: 0; }
-  .post-footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
-  .post-header .meta { display: flex; flex-wrap: wrap; gap: 0.3em; }
-  .back { font-family: var(--sans); font-size: 0.9rem; margin-top: 2.5rem; }
-  .back a { color: var(--muted); text-decoration: none; }
-  @media (max-width: 36rem) { .post-header h1 { font-size: 2rem; } }
+  .article { max-width: var(--measure); margin: 0 auto; padding: 56px 24px 40px; }
+  h1 { margin: 22px 0 16px; font-size: clamp(40px, 7vw, 64px); font-weight: 620; line-height: 1.03; letter-spacing: -.025em; }
+  .dek { margin: 0 0 26px; font: italic 400 clamp(19px, 2.5vw, 22px)/1.5 var(--serif); color: var(--mu); }
+  .byline { display: flex; align-items: center; gap: 12px; padding-bottom: 28px; border-bottom: 1.5px dashed var(--ru); }
+  .byline img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--sf), 0 0 0 3.5px var(--ru); }
+  .byline p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--mu); }
+  .author { color: var(--ink); font-weight: 600; }
+  .article-body { padding-top: 34px; }
+  .article-body > :global(p:first-child::first-letter) {
+    float: left; font-family: var(--display); font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    font-size: 4.1em; line-height: .82; font-weight: 600; margin: .06em .1em 0 0; color: var(--section-accent);
+  }
+  .signoff { margin: 20px 0 0; font-size: 30px; color: var(--section-accent); }
+  .tags { margin-top: 40px; }
+  .more { margin-top: 44px; }
 </style>

@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACT } from '../consts';
+import { SECTIONS } from '../lib/sections';
+// Email and links live in src/consts.ts. The site is static, so the form
+// opens the visitor's email app with the message filled in.
+const topics = [...SECTIONS.map((s) => ({ name: s.label, section: s.id as string })), { name: 'Something else', section: '' }];
+---
+
+<BaseLayout title="Contact" description="Ask me something.">
+  <section class="contact">
+    <div class="left">
+      <h1 class="fr">Ask me <span class="hl">something.</span></h1>
+      <p class="lead">The best emails I get are questions. Ask about growth, about something you read here, or about anything you think I’d find interesting.</p>
+      {CONTACT.email && <p class="direct">Or write directly: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>}
+      <div class="promise">
+        <img src="/images/ishan-avatar.jpg" alt="Ishan" width="64" height="64" />
+        <p class="hw">I reply to most things within a week.</p>
+      </div>
+    </div>
+    <div class="card form-card">
+      <form id="ask" data-email={CONTACT.email}>
+        <div class="row">
+          <div class="field"><label for="nm">Your name</label><input id="nm" name="name" type="text" autocomplete="name" required /></div>
+          <div class="field"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required /></div>
+        </div>
+        <fieldset>
+          <legend>What’s it about?</legend>
+          <div class="topics">
+            {topics.map((t, i) => (
+              <button type="button" class="topic" data-section={t.section || undefined} aria-pressed={i === 0 ? 'true' : 'false'} data-topic={t.name}>
+                <span class="dot"></span>{t.name}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        <div class="field"><label for="msg">Your question</label><textarea id="msg" name="message" rows="6" required></textarea></div>
+        <div class="send-row">
+          <p class="muted small">No newsletter, no list. Just a reply. This opens your email app.</p>
+          <button type="submit" class="send">Send it <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('ask') as HTMLFormElement;
+  const topics = form.querySelectorAll<HTMLButtonElement>('.topic');
+  topics.forEach((t) => t.addEventListener('click', () => topics.forEach((x) => x.setAttribute('aria-pressed', String(x === t)))));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const topic = form.querySelector<HTMLButtonElement>('.topic[aria-pressed="true"]')?.dataset.topic ?? '';
+    const subject = `Question about ${topic} from ${data.get('name')}`;
+    const body = `${data.get('message')}\n\n${data.get('name')} (${data.get('email')})`;
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+
+<style>
+  .contact { padding: 48px 0 64px; display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: flex-start; }
+  .left { flex: 1 1 320px; display: grid; gap: 20px; }
+  h1 { margin: 0; font-size: clamp(44px, 7vw, 72px); font-weight: 620; line-height: 1; letter-spacing: -.025em; }
+  .lead { margin: 0; font-size: 19px; line-height: 1.65; color: var(--mu); }
+  .direct { margin: 0; font-size: 17px; }
+  .direct a { color: var(--accent-work); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .promise { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+  .promise img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--sf), 0 0 0 4.5px var(--ru); }
+  .promise p { margin: 0; font-size: 26px; line-height: 1.1; color: var(--accent-curiosities); transform: rotate(-2deg); }
+
+  .form-card { flex: 1.3 1 420px; border-radius: 18px; padding: 32px clamp(20px, 4vw, 36px); box-shadow: 0 1px 2px var(--sh), 0 14px 30px -18px var(--sh); }
+  form { display: grid; gap: 20px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .field { display: grid; gap: 7px; }
+  label, legend { font-size: 15px; font-weight: 600; }
+  input, textarea {
+    width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--mu);
+    background: var(--bg); color: var(--ink); font: 400 17px/1.4 var(--serif);
+  }
+  textarea { resize: vertical; }
+  fieldset { margin: 0; padding: 0; border: 0; }
+  legend { padding: 0; margin-bottom: 10px; }
+  .topics { display: flex; flex-wrap: wrap; gap: 8px; }
+  .topic {
+    --section-accent: var(--mu);
+    min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 999px;
+    border: 1.5px solid var(--section-accent); background: var(--sf); color: var(--ink); font: 600 15px/1 var(--serif); cursor: pointer;
+  }
+  .topic[data-section='work'] { --section-accent: var(--accent-work); }
+  .topic[data-section='curiosities'] { --section-accent: var(--accent-curiosities); }
+  .topic[data-section='fiction-poetry'] { --section-accent: var(--accent-fiction-poetry); }
+  .topic[aria-pressed='true'] { background: var(--section-accent); color: var(--bg); }
+  .topic[aria-pressed='true'] .dot { background: var(--bg); }
+  .send-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .small { margin: 0; font-size: 14px; }
+  .send { min-height: 48px; display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 14px; border: 0; background: var(--accent-curiosities); color: var(--bg); font: 600 17px var(--serif); cursor: pointer; }
+</style>

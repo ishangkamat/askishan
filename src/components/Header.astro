@@ -1,29 +1,75 @@
 ---
-import { SITE_TITLE } from '../consts';
+import Logo from './Logo.astro';
+import { SECTIONS, sectionHref } from '../lib/sections';
 const path = Astro.url.pathname;
 const links = [
-  { href: '/posts/', label: 'Writing' },
-  { href: '/about/', label: 'About' },
-  { href: '/rss.xml', label: 'RSS' },
+  ...SECTIONS.map((s) => ({ href: sectionHref(s.id), label: s.label, section: s.id as string | undefined })),
+  { href: '/about/', label: 'About', section: undefined },
+  { href: '/contact/', label: 'Contact', section: undefined },
 ];
 ---
 
-<header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href="/">{SITE_TITLE}</a>
-    <nav aria-label="Main">
-      {links.map(({ href, label }) => (
-        <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
+<header class="site-header wrap">
+  <Logo />
+  <div class="right">
+    <nav id="main-nav" aria-label="Main">
+      {links.map(({ href, label, section }) => (
+        <a href={href} data-section={section} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
       ))}
     </nav>
+    <div class="buttons">
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark mode">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+      </button>
+      <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 8c4-1 10 1 14 0M5 16c4 1 10-1 14 0"></path></svg>
+      </button>
+    </div>
   </div>
 </header>
 
+<script>
+  const root = document.documentElement;
+  const theme = document.getElementById('theme-toggle')!;
+  const label = () => theme.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+    label();
+  });
+  const menu = document.getElementById('menu-toggle')!;
+  const nav = document.getElementById('main-nav')!;
+  menu.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+</script>
+
 <style>
-  .site-header { border-bottom: 1px solid var(--rule); }
-  .bar { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; padding-bottom: 1.25rem; flex-wrap: wrap; }
-  .brand { font-weight: 700; font-size: 1.25rem; color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
-  nav { display: flex; gap: 1.25rem; font-family: var(--sans); font-size: 0.9rem; }
-  nav a { color: var(--muted); text-decoration: none; }
-  nav a:hover, nav a[aria-current='page'] { color: var(--fg); }
+  .site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-top: 20px; padding-bottom: 20px; }
+  .right { display: flex; align-items: center; gap: 22px; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 20px; font-size: 15px; font-weight: 500; }
+  nav a { padding: 12px 0; }
+  nav a[aria-current='page'] { color: var(--section-accent); font-weight: 600; }
+  nav a[aria-current='page']:not([data-section]) { color: var(--ink); }
+  .buttons { display: flex; gap: 8px; }
+  .icon-btn {
+    width: 44px; height: 44px; display: grid; place-items: center; border: 1.5px solid var(--ru);
+    border-radius: 14px; background: var(--sf); color: var(--ink); cursor: pointer;
+  }
+  .menu-btn { display: none; }
+  @media (max-width: 760px) {
+    .site-header { position: relative; }
+    .menu-btn { display: grid; }
+    nav {
+      display: none; position: absolute; z-index: 10; top: calc(100% - 8px); left: 24px; right: 24px;
+      flex-direction: column; align-items: stretch; gap: 0; padding: 6px 20px;
+      background: var(--sf); border-radius: 16px; box-shadow: 0 1px 2px var(--sh), 0 16px 30px -16px var(--sh);
+    }
+    nav.open { display: flex; }
+    nav a { font-size: 18px; }
+    nav a + a { border-top: 1.5px dashed var(--ru); }
+  }
 </style>

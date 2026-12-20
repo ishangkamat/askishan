@@ -2,24 +2,30 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import type { SectionId } from '../lib/sections';
 
 interface Props {
   title?: string;
   description?: string;
   type?: 'website' | 'article';
+  /** Sets data-section on <body> so --section-accent picks up that section's color. */
+  section?: SectionId;
+  /** Class for <main>. Defaults to the page-width wrapper. */
+  mainClass?: string;
 }
-const props = Astro.props;
+const { section, mainClass = 'wrap', ...head } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead {...props} />
+    <BaseHead {...head} />
     <slot name="head" />
   </head>
-  <body>
+  <body data-section={section}>
+    <a class="sr-only" href="#content">Skip to content</a>
     <Header />
-    <main class="wrap">
+    <main id="content" class={mainClass}>
       <slot />
     </main>
     <Footer />
