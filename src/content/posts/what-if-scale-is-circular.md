@@ -9,9 +9,9 @@ kind: essay
 
 ## The same joy, twice
 
-Picture a man who has worked at the same company for twenty years. One Friday his manager stops by his desk, pats him on the back, and says "amazing work this week, keep it up and you'll get that promotion" He drives home lit up.
+Picture a man who has worked at the same company for twenty years. One Friday his manager stops by his desk, pats him on the back, and says "amazing work this week, keep it up and you'll get that promotion." He drives home lit up.
 
-Now picture a billionaire who has just landed on the cover of *Time*. He sees the cover and feels the roughly same thing.
+Now picture a billionaire who has just landed on the cover of *Time*. He sees the cover and feels roughly the same thing.
 
 The joy has the same shape in both men. Only the scale is different. I think that's what fractals really are. People usually explain them with broccoli or coastlines, but what hooked me was the notion of emotional shape retaining itself across scale. The same pattern repeats at every size, and from inside the pattern you can't tell which size you're at.
 
@@ -75,9 +75,9 @@ If I could sum all of this up in one line:
 
 The thought process started from emotional pattern at different points across a socio-economic dimension (which is obviously linear, since it is man-made). But it did make me wonder if naturally occurring dimensions such as time and space (distance) function the same way, or if they are circular *because* they are infinite.
 
-I've been toying with this idea since I was about five or six years old, and I played an open world video game that would keep turning me around when I reached the limits of the world. Then I thought about Columbus, and how if he kept going West he would actually reach India (or at least it's longitude). Then I thought about how far one could go in a theoretically infinite direction, and it became apparent that one would be going as far in one direction as one was simultaneously going in the other.
+I've been toying with this idea since I was about five or six years old, and I played an open world video game that would keep turning me around when I reached the limits of the world. Then I thought about Columbus, and how, if he kept going west, he would actually reach India (or at least its longitude). Then I thought about how far one could go in a theoretically infinite direction, and it became apparent that one would be going as far in one direction as one was simultaneously going in the other.
 
-Below you will find sources filled with smarter women and men than myself thinking along similar lines. Fun stuff, but overthinking on it may break your brain with existentialism so chill out.
+Below you will find sources filled with smarter women and men than myself thinking along similar lines. Fun stuff, but overthinking on it may break your brain with existentialism, so chill out.
 
 ## Sources
 
