@@ -155,3 +155,15 @@ a.card:hover { text-decoration: none; box-shadow: 0 1px 2px var(--sh), 0 10px 24
 /* Handwritten margin note: <p class="note">this is the whole essay, really ↓</p> */
 .prose .note { font-family: var(--hand); font-size: 26px; line-height: 1.1; color: var(--accent-curiosities); transform: rotate(-2deg); }
 @media (min-width: 1100px) { .prose .note { float: right; clear: right; width: 200px; margin-right: -250px; } }
+
+/* Inline SVG illustrations in posts: <figure class="diagram"><svg>…</svg><figcaption>…</figcaption></figure>.
+   Drawn with currentColor and these classes so they follow light and dark themes. */
+.prose figure.diagram { margin: 2em 0; }
+.prose figure.diagram svg { display: block; width: 100%; height: auto; color: var(--ink); font-family: var(--hand); }
+.prose figure.diagram text { fill: currentColor; }
+.prose figure.diagram text.mu { fill: var(--mu); }
+.prose figure.diagram .num { font-family: var(--serif); }
+.prose figure.diagram .acc { stroke: var(--accent-curiosities); }
+.prose figure.diagram .accf { fill: var(--accent-curiosities); }
+.prose figure.diagram .mus { stroke: var(--mu); }
+.prose figure.diagram figcaption { margin-top: .4em; text-align: center; font-family: var(--hand); font-size: 22px; color: var(--mu); }
