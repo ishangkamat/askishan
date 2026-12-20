@@ -32,7 +32,7 @@ export const SECTIONS: Section[] = [
     numeral: 'Section II',
     blurb: 'Politics, finance, poker, chess, soccer, even cosmology.',
     intro: 'Thoughts that would otherwise rot away in my head. Opinion pieces on politics, finance, poker, chess, soccer, even cosmology. You’ll probably find plenty to disagree with.',
-    photo: { src: '/images/poker-chips.jpg', alt: 'Stacks of red poker chips and a drink on a green felt table at Encore Boston Harbor', caption: 'Research, technically.', pos: 'center 40%' },
+    photo: { src: '/images/cusco-hemingway.jpg', alt: 'Ishan reclining on a beanbag in the sun in Cusco, reading a Hemingway paperback', caption: 'Hemingway in Cusco.', pos: 'center 60%', ratio: '4 / 5' },
   },
   {
     id: 'creative',
