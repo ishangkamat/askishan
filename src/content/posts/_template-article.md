@@ -15,7 +15,9 @@ Open with the claim. Readers should know your position by the end of the first p
 
 ## The case
 
-Make the argument. Use evidence, and link to your sources.
+Make the argument. Use evidence, and link to your sources. Wrap a phrase in <mark>mark tags</mark> to highlight it.
+
+<p class="note">a handwritten margin note</p>
 
 > Pull a quote like this when someone else said it best.
 

@@ -1,0 +1,14 @@
+---
+// "← Before this / Next up →" cards under a piece, within the same section.
+import { neighbours, postHref, type Post } from '../lib/posts';
+interface Props { post: Post; label?: string }
+const { post, label = 'More in this section' } = Astro.props;
+const { older, newer } = await neighbours(post);
+---
+
+{(older || newer) && (
+  <nav class="more-nav" aria-label={label}>
+    {older && <a class="card" href={postHref(older)}><span class="label">← Before this</span><span class="title">{older.data.title}</span></a>}
+    {newer && <a class="card" href={postHref(newer)}><span class="label">Next up →</span><span class="title">{newer.data.title}</span></a>}
+  </nav>
+)}

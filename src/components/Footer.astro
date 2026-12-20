@@ -1,25 +1,22 @@
 ---
 import { AUTHOR } from '../consts';
-import { SECTIONS, sectionHref } from '../lib/sections';
-const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
-  <div class="wrap">
+<footer class="site-footer wrap">
+  <div class="inner">
+    <p class="hw sign">thanks for reading — {AUTHOR}</p>
     <nav aria-label="Footer">
-      {SECTIONS.map((s) => <a href={sectionHref(s.id)}>{s.label}</a>)}
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
       <a href="/posts/">Archive</a>
       <a href="/rss.xml">RSS</a>
-      <a href="/contact/">Contact</a>
     </nav>
-    <p>&copy; {year} {AUTHOR}. Opinions are my own.</p>
   </div>
 </footer>
 
 <style>
-  .site-footer { border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.85rem; color: var(--muted); padding: 1.5rem 0 2rem; }
-  nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
-  a { color: inherit; text-decoration: none; }
-  a:hover { color: var(--fg); }
-  p { margin: 0.75rem 0 0; }
+  .inner { border-top: 1.5px dashed var(--ru); padding: 28px 0 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; font-size: 15px; color: var(--mu); }
+  .sign { margin: 0; font-size: 28px; color: var(--ink); }
+  nav { display: flex; gap: 20px; }
+  nav a { color: var(--mu); padding: 10px 0; }
 </style>

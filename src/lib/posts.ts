@@ -25,9 +25,30 @@ export function formatDate(date: Date): string {
   return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
-export function readingTime(body: string | undefined): string {
+/** "18 Dec" for listings. */
+export function shortDate(date: Date): string {
+  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+}
+
+/** "16 December 2026" for bylines. */
+export function longDate(date: Date): string {
+  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+
+export function minutes(body: string | undefined): number {
   const words = (body ?? '').trim().split(/\s+/).filter(Boolean).length;
-  return `${Math.max(1, Math.round(words / 230))} min read`;
+  return Math.max(1, Math.round(words / 230));
+}
+
+export function readingTime(body: string | undefined): string {
+  return `${minutes(body)} min read`;
+}
+
+/** The pieces just before (older) and after (newer) this one in the same section. */
+export async function neighbours(post: Post): Promise<{ older?: Post; newer?: Post }> {
+  const list = await getPosts(post.data.section);
+  const i = list.findIndex((p) => p.id === post.id);
+  return { newer: i > 0 ? list[i - 1] : undefined, older: list[i + 1] };
 }
 
 /** First line of a poem's body, stripped of Markdown, for listings. */
@@ -61,6 +82,11 @@ export function tagCounts(posts: Post[]): { name: string; slug: string; count: n
     }
   }
   return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+/** First tag, or the kind, for the small line above a title. */
+export function topicLabel(post: Post): string {
+  return post.data.tags[0] ?? kindLabel[post.data.kind].toLowerCase();
 }
 
 export const kindLabel: Record<Post['data']['kind'], string> = {

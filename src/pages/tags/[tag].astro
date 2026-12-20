@@ -20,12 +20,16 @@ export async function getStaticPaths() {
 const { name, posts } = Astro.props as { name: string; posts: Post[] };
 ---
 
-<BaseLayout title={`#${name}`} description={`Writing tagged ${name}.`}>
-  <p class="meta">Topic</p>
-  <h1>#{name}</h1>
-  <PostList posts={posts} />
+<BaseLayout title={name} description={`Writing about ${name}.`}>
+  <div class="narrow">
+    <p class="hw kicker">things I write about</p>
+    <h1 class="fr">{name}</h1>
+    <PostList posts={posts} />
+  </div>
 </BaseLayout>
 
 <style>
-  h1 { margin-bottom: 2rem; }
+  .narrow { max-width: 820px; margin: 0 auto; padding: 48px 0 64px; }
+  .kicker { margin: 0; font-size: 24px; color: var(--accent-curiosities); }
+  h1 { margin: 0 0 24px; font-size: clamp(42px, 7vw, 64px); letter-spacing: -.025em; }
 </style>

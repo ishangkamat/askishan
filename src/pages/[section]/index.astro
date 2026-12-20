@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostList from '../../components/PostList.astro';
-import { getPosts, tagCounts } from '../../lib/posts';
+import { getPosts, postHref, shortDate, minutes, teaser, topicLabel, tagSlug, type Post } from '../../lib/posts';
 import { SECTIONS, type Section } from '../../lib/sections';
 
 export function getStaticPaths() {
@@ -10,25 +9,101 @@ export function getStaticPaths() {
 
 const { section } = Astro.props as { section: Section };
 const posts = await getPosts(section.id);
-const topics = tagCounts(posts);
+// Topic filter: each piece is filed under its first tag.
+const counts = new Map<string, { name: string; n: number }>();
+for (const p of posts) {
+  const name = topicLabel(p);
+  const key = tagSlug(name);
+  counts.set(key, { name, n: (counts.get(key)?.n ?? 0) + 1 });
+}
+const topics = [...counts].sort((a, b) => b[1].n - a[1].n);
+const rots = ['-.4deg', '.3deg', '0deg', '.5deg', '-.2deg'];
+const meta = (p: Post) => (p.data.kind === 'poem' ? 'Poem' : `${minutes(p.body)} min read`);
 ---
 
-<BaseLayout title={section.label} description={section.blurb} section={section.id}>
-  <header class="section-head">
-    <h1>{section.label}</h1>
-    <p class="blurb">{section.blurb}</p>
-    {topics.length > 0 && (
-      <ul class="tags">
-        {topics.map((t) => <li><a href={`/tags/${t.slug}/`}>#{t.name}</a></li>)}
-      </ul>
+<BaseLayout title={section.label} description={section.intro} section={section.id}>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="label">{section.numeral}</p>
+      <h1 class="fr">{section.label}</h1>
+      <p class="intro">{section.intro}</p>
+    </div>
+    {section.photo && (
+      <div class="hero-photo">
+        <figure class="polaroid" style="width:260px;transform:rotate(-2.5deg)">
+          <img src={section.photo.src} alt={section.photo.alt} width="236" height="236" style="aspect-ratio:1/1" />
+          <figcaption>{section.photo.caption}</figcaption>
+        </figure>
+      </div>
     )}
-  </header>
-  {posts.length
-    ? <PostList posts={posts} showSection={false} />
-    : <p class="meta">Nothing here yet. Soon.</p>}
+  </section>
+
+  {topics.length > 1 && (
+    <div class="filters" role="group" aria-label="Filter by topic">
+      <button type="button" aria-pressed="true" data-topic="">All <span class="n">{posts.length}</span></button>
+      {topics.map(([key, t]) => <button type="button" aria-pressed="false" data-topic={key}>{t.name} <span class="n">{t.n}</span></button>)}
+    </div>
+  )}
+
+  {posts.length > 0 ? (
+    <section class="grid" aria-label="Pieces">
+      {posts.map((p, i) => (
+        <article class="card piece" data-topic={tagSlug(topicLabel(p))} style={`transform:rotate(${rots[i % rots.length]})`}>
+          <div class="top">
+            <span class="topic"><span class="dot"></span>{topicLabel(p)}{p.data.draft && ' · draft'}</span>
+            <time class="hw" datetime={p.data.date.toISOString()}>{shortDate(p.data.date)}</time>
+          </div>
+          <h2 class="fr"><a href={postHref(p)}>{p.data.title}</a></h2>
+          {teaser(p) && <p class:list={['dek', { 'first-line': p.data.kind === 'poem' && !p.data.description }]}>{teaser(p)}</p>}
+          <p class="mins">{meta(p)}</p>
+        </article>
+      ))}
+    </section>
+  ) : (
+    <p class="hw empty">nothing here yet — soon.</p>
+  )}
 </BaseLayout>
 
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const cards = document.querySelectorAll<HTMLElement>('.piece');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const topic = b.dataset.topic;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      cards.forEach((c) => (c.hidden = !!topic && c.dataset.topic !== topic));
+    }),
+  );
+</script>
+
 <style>
-  .section-head { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 3px solid var(--section-accent); }
-  .blurb { color: var(--muted); font-size: 1.2rem; margin: 0 0 1.25rem; }
+  .hero {
+    padding: 48px 0 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 48px;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 39px, var(--ru) 39px 40px);
+  }
+  .hero-text { flex: 3 1 520px; display: grid; gap: 18px; }
+  .label { margin: 0; justify-self: start; padding: 8px 14px; border-radius: 10px 10px 10px 2px; background: var(--section-accent); color: var(--bg); font-size: 14px; font-weight: 600; }
+  h1 { margin: 0; font-size: clamp(46px, 8vw, 84px); font-weight: 620; line-height: 1; letter-spacing: -.03em; }
+  .intro { margin: 0; max-width: 620px; font-size: 20px; line-height: 1.6; color: var(--mu); }
+  .hero-photo { flex: 1 1 220px; display: flex; justify-content: center; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; padding: 28px 0 8px; }
+  .filters button {
+    min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--ru);
+    background: var(--sf); color: var(--ink); font: 600 15px/1 var(--serif); cursor: pointer;
+  }
+  .filters button[aria-pressed='true'] { border-color: var(--section-accent); background: var(--section-accent); color: var(--bg); }
+  .n { font-weight: 400; opacity: .75; }
+
+  .grid { padding: 16px 0 56px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .piece { padding: 24px 24px 22px; display: grid; gap: 10px; align-content: start; }
+  .piece[hidden] { display: none; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .topic { display: flex; align-items: center; gap: 8px; font: italic 500 15px var(--serif); color: var(--section-accent); }
+  .top time { font-size: 21px; color: var(--mu); }
+  .piece h2 { margin: 0; font-size: 24px; font-weight: 570; line-height: 1.2; }
+  .dek { margin: 0; font-size: 16px; line-height: 1.55; color: var(--mu); }
+  .first-line { font-style: italic; }
+  .mins { margin: 4px 0 0; font-size: 14px; color: var(--mu); }
+  .empty { margin: 32px 0 64px; font-size: 26px; color: var(--mu); }
 </style>

@@ -1,34 +1,41 @@
 ---
-// Quietest layout, for poems: line breaks kept as written, generous whitespace,
-// almost no chrome. Each line of the Markdown is a line of the poem; a blank
-// line starts a new stanza.
+// Poem layout: narrow column, light Fraunces, line breaks kept as written.
+// Each line of the Markdown is a line of the poem; a blank line starts a stanza.
 import BaseLayout from './BaseLayout.astro';
+import PostTags from '../components/PostTags.astro';
 import PostHeadMeta from '../components/PostHeadMeta.astro';
-import { formatDate, teaser, type Post } from '../lib/posts';
-import { getSection, sectionHref } from '../lib/sections';
+import MoreNav from '../components/MoreNav.astro';
+import HandNote from '../components/HandNote.astro';
+import { shortDate, teaser, type Post } from '../lib/posts';
+import { sectionHref } from '../lib/sections';
 
 interface Props { post: Post }
 const { post } = Astro.props;
-const { title, date, section } = post.data;
+const { title, date, tags, section, note, draft } = post.data;
+const year = date.getUTCFullYear();
 ---
 
-<BaseLayout title={title} description={teaser(post)} type="article" section={section} mainClass="wrap-reading">
+<BaseLayout title={title} description={teaser(post)} type="article" section={section} mainClass="poem-main">
   <PostHeadMeta slot="head" post={post} />
   <article class="poem">
-    <h1>{title}</h1>
-    <div class="poem-body">
+    <a class="pill" href={sectionHref(section)}><span class="dot"></span>A poem{draft && ' · draft'}</a>
+    <h1 class="fr">{title}</h1>
+    <p class="hw date"><time datetime={date.toISOString()}>{shortDate(date)} {year}</time></p>
+    <div class="fr poem-body">
       <slot />
     </div>
-    <p class="meta"><time datetime={date.toISOString()}>{formatDate(date)}</time></p>
+    {note && <HandNote text={note} />}
+    {tags.length > 0 && <div class="tags"><PostTags tags={tags} /></div>}
+    <MoreNav post={post} label="More poems" />
   </article>
-  <p class="back"><a href={sectionHref(section)}>&larr; {getSection(section).label}</a></p>
 </BaseLayout>
 
 <style>
-  .poem { padding: 2rem 0 1rem; }
-  h1 { font-size: 1.6rem; font-weight: 600; margin-bottom: 2.5rem; }
-  .poem-body :global(p) { white-space: pre-line; margin: 0 0 1.6em; line-height: 1.75; }
-  .meta { margin-top: 3rem; }
-  .back { font-family: var(--sans); font-size: 0.85rem; margin-top: 3rem; }
-  .back a { color: var(--muted); text-decoration: none; }
+  .poem { max-width: var(--measure-poem); margin: 0 auto; padding: 40px 20px 28px; }
+  .pill { background: transparent; }
+  h1 { margin: 18px 0 6px; font-size: 48px; font-style: italic; font-weight: 560; line-height: 1.02; letter-spacing: -.015em; }
+  .date { margin: 0 0 36px; font-size: 23px; color: var(--mu); }
+  .poem-body { font-size: 19px; font-weight: 340; line-height: 1.66; font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 18; }
+  .poem-body :global(p) { margin: 0 0 1.45em; white-space: pre-line; }
+  .tags { margin: 8px 0 28px; }
 </style>

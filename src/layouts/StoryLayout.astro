@@ -1,42 +1,47 @@
 ---
-// Quieter reading layout for short stories: narrower column, centered title,
-// no dek block or reading-time chrome, a simple end mark.
+// Quieter reading layout for short stories: italic title, book-style indented
+// paragraphs, "~ ~ ~" scene breaks (a Markdown ---), and a handwritten "fin."
 import BaseLayout from './BaseLayout.astro';
 import PostTags from '../components/PostTags.astro';
 import PostHeadMeta from '../components/PostHeadMeta.astro';
-import { formatDate, teaser, type Post } from '../lib/posts';
-import { getSection, sectionHref } from '../lib/sections';
+import MoreNav from '../components/MoreNav.astro';
+import HandNote from '../components/HandNote.astro';
+import { longDate, minutes, teaser, type Post } from '../lib/posts';
+import { sectionHref } from '../lib/sections';
 
 interface Props { post: Post }
 const { post } = Astro.props;
-const { title, date, tags, section } = post.data;
+const { title, date, tags, section, note, draft } = post.data;
 ---
 
-<BaseLayout title={title} description={teaser(post)} type="article" section={section} mainClass="wrap-reading">
+<BaseLayout title={title} description={teaser(post)} type="article" section={section} mainClass="story-main">
   <PostHeadMeta slot="head" post={post} />
   <article class="story">
-    <header>
-      <h1>{title}</h1>
-      <p class="meta"><time datetime={date.toISOString()}>{formatDate(date)}</time></p>
-    </header>
-    <div class="prose story-body">
+    <a class="pill" href={sectionHref(section)}><span class="dot"></span>Fiction · short story{draft && ' · draft'}</a>
+    <h1 class="fr">{title}</h1>
+    <p class="meta"><time datetime={date.toISOString()}>{longDate(date)}</time> · {minutes(post.body)} minute read</p>
+    <div class="story-body">
       <slot />
     </div>
-    <p class="end-mark" aria-hidden="true">&#8258;</p>
-    {tags.length > 0 && <footer><PostTags tags={tags} /></footer>}
+    <p class="hw fin" aria-hidden="true">fin.</p>
+    {note && <HandNote text={note} />}
+    {tags.length > 0 && <div class="tags"><PostTags tags={tags} /></div>}
+    <div class="more"><MoreNav post={post} label="More fiction" /></div>
   </article>
-  <p class="back"><a href={sectionHref(section)}>&larr; {getSection(section).label}</a></p>
 </BaseLayout>
 
 <style>
-  header { text-align: center; margin: 1rem 0 3rem; }
-  h1 { font-size: 2.1rem; font-weight: 600; }
-  .story-body :global(p) { margin: 0; text-indent: 1.5em; }
+  .story { max-width: var(--measure-story); margin: 0 auto; padding: 64px 24px 40px; }
+  h1 { margin: 26px 0 14px; font-size: clamp(40px, 7vw, 62px); font-style: italic; font-weight: 520; line-height: 1.04; letter-spacing: -.02em; }
+  .meta { margin: 0 0 48px; font-size: 15px; color: var(--mu); }
+  .story-body { font-size: clamp(18.5px, 2.3vw, 20.5px); line-height: 1.82; hyphens: auto; }
+  .story-body :global(p) { margin: 0; text-indent: 1.6em; }
   .story-body :global(p:first-child), .story-body :global(hr + p) { text-indent: 0; }
-  .story-body :global(hr) { border: 0; text-align: center; margin: 2rem 0; }
-  .story-body :global(hr)::after { content: '* * *'; color: var(--muted); letter-spacing: 0.5em; }
-  .end-mark { text-align: center; color: var(--section-accent); margin: 2.5rem 0; }
-  footer { display: flex; justify-content: center; }
-  .back { font-family: var(--sans); font-size: 0.85rem; text-align: center; margin-top: 3rem; }
-  .back a { color: var(--muted); text-decoration: none; }
+  .story-body > :global(p:first-child::first-line) { font-variant: small-caps; letter-spacing: .05em; font-weight: 600; }
+  .story-body :global(hr) { border: 0; margin: 1.6em 0; text-align: center; }
+  .story-body :global(hr)::after { content: '~ ~ ~'; font: 600 22px/1 var(--hand); color: var(--section-accent); letter-spacing: .5em; }
+  .story-body :global(a) { color: var(--section-accent); text-decoration: underline; text-underline-offset: 4px; }
+  .fin { margin: 44px 0 0; text-align: center; font-size: 30px; font-weight: 600; color: var(--section-accent); }
+  .tags { margin-top: 40px; }
+  .more { margin-top: 44px; }
 </style>

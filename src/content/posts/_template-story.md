@@ -6,6 +6,7 @@ date: 2026-12-20
 section: fiction-poetry
 tags: [fiction]
 kind: story
+note: an optional handwritten aside shown after "fin."
 draft: true
 ---
 

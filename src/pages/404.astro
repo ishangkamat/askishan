@@ -3,6 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Not found">
-  <h1>Not found</h1>
-  <p>That page doesn't exist, or it moved. Try the <a href="/posts/">archive of everything I've written</a>.</p>
+  <div class="nf">
+    <p class="hw note">hmm, that page isn’t in the notebook.</p>
+    <h1 class="fr">Not found</h1>
+    <p>It doesn’t exist, or it moved. Try the <a href="/posts/">archive of everything I’ve written</a>.</p>
+  </div>
 </BaseLayout>
+
+<style>
+  .nf { max-width: 640px; margin: 0 auto; padding: 72px 0 96px; }
+  .note { margin: 0; font-size: 26px; color: var(--accent-curiosities); transform: rotate(-2deg); }
+  h1 { font-size: 56px; margin: 8px 0 16px; }
+  a { text-decoration: underline; }
+</style>

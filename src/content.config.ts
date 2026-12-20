@@ -18,6 +18,8 @@ const posts = defineCollection({
     kind: z.enum(['essay', 'op-ed', 'note', 'story', 'poem']).default('essay'),
     // Pin to the Featured slot on the home page. The newest featured piece wins.
     featured: z.boolean().default(false),
+    // Optional handwritten aside shown under the piece, e.g. "written on the train home".
+    note: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

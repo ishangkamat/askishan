@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACT } from '../consts';
+
+// Edit the About page here.
+const jobs = [
+  { org: 'Frugal', role: 'Head of Growth · now' },
+  { org: 'Tailscale', role: 'Growth' },
+  { org: 'Stamped.io', role: 'Senior Manager, Lifecycle & Growth' },
+  { org: 'Klaviyo', role: 'Marketing Manager, Data Analytics' },
+  { org: 'Vistaprint', role: 'Boston, where it started' },
+];
+// The "Now" card only shows once at least one line is filled in.
+const nowUpdated = 'Dec 2026';
+const now = [
+  { label: 'Reading', value: '' },
+  { label: 'Obsessing over', value: '' },
+  { label: 'Learning', value: '' },
+  { label: 'Watching', value: '' },
+].filter((n) => n.value);
+const snaps = [
+  { src: '/images/wfh-supervisor.jpg', alt: 'Ishan on a leather couch with headphones and a laptop, his golden retriever beside him', caption: 'my work-from-home supervisor', width: 330, ratio: '4 / 3', rot: '-2deg', pos: 'center' },
+  { src: '/images/machu-picchu.jpg', alt: 'Ishan looking up at the peaks above Machu Picchu', caption: 'Machu Picchu, Peru', width: 270, ratio: '1 / 1', rot: '1.5deg', pos: 'center' },
+  { src: '/images/st-pauls.jpg', alt: 'Ishan on a rooftop terrace in front of St Paul’s Cathedral', caption: 'St Paul’s, London', width: 250, ratio: '4 / 5', rot: '-1deg', pos: 'center 40%' },
+];
+---
+
+<BaseLayout title="About" description="Who I am and what this site is.">
+  <section class="intro">
+    <div class="photo">
+      <figure class="polaroid" style="width:300px;transform:rotate(-1.5deg)">
+        <img src="/images/ishan.jpg" alt="Ishan smiling, in a green sweater" width="276" height="345" style="aspect-ratio:4/5;object-position:center top" />
+        <figcaption>Toronto, mostly</figcaption>
+      </figure>
+    </div>
+    <div class="text">
+      <h1 class="fr">Hi. I’m Ishan, and I <span class="hl">ask a lot of questions</span>.</h1>
+      <div class="bio">
+        <p>I’m Head of Growth at Frugal, an AI company. I’ve spent my career on the unglamorous middle of growth: lifecycle, data, and the systems that turn curious visitors into happy customers.</p>
+        <p>This site is my notebook in public. <a href="/work/">Work</a> is where I write about AI and go-to-market. <a href="/curiosities/">Curiosities</a> is for everything else I can’t stop reading about. <a href="/fiction-poetry/">Fiction &amp; Poetry</a> is where I practise saying things I can’t put in a memo.</p>
+        <p>I studied quantitative economics at UMass Amherst and did an MBA later, remotely. I was born in India and live in Toronto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="card box" data-section="work">
+      <span class="tab">Work so far</span>
+      <ul class="list">
+        {jobs.map((j) => <li><span class="fr org">{j.org}</span><span class="muted role">{j.role}</span></li>)}
+      </ul>
+    </div>
+    {now.length > 0 && (
+      <div class="card box" data-section="curiosities">
+        <span class="tab">Now</span>
+        <p class="hw updated">updated {nowUpdated}</p>
+        <dl>{now.map((n) => <div><dt>{n.label}</dt><dd>{n.value}</dd></div>)}</dl>
+      </div>
+    )}
+    <div class="card box" data-section="fiction-poetry">
+      <span class="tab">Elsewhere</span>
+      <ul class="links">
+        {CONTACT.links.map((l) => <li><a href={l.href} rel="me">{l.label} →</a></li>)}
+        <li><a href="/contact/">Email me →</a></li>
+        <li><a href="/rss.xml">RSS feed →</a></li>
+      </ul>
+      <p class="colophon"><strong>Colophon.</strong> Set in Fraunces, Literata and Caveat. Fast, quiet, and no stock photos.</p>
+    </div>
+  </section>
+
+  <section class="snaps" aria-labelledby="snaps">
+    <h2 id="snaps" class="fr">Off the clock <span class="hw aside">(a few snapshots)</span></h2>
+    <div class="row">
+      {snaps.map((s) => (
+        <figure class="polaroid" style={`width:${s.width}px;transform:rotate(${s.rot})`}>
+          <img src={s.src} alt={s.alt} loading="lazy" style={`aspect-ratio:${s.ratio};object-position:${s.pos}`} />
+          <figcaption>{s.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro { padding: 48px 0 56px; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start; }
+  .photo { flex: 1 1 260px; max-width: 320px; }
+  .text { flex: 2 1 460px; display: grid; gap: 22px; }
+  h1 { margin: 0; font-size: clamp(42px, 7vw, 70px); font-weight: 620; line-height: 1.02; letter-spacing: -.025em; }
+  .bio { display: grid; gap: 1.1em; font-size: 19px; line-height: 1.72; }
+  .bio p { margin: 0; }
+  .bio a { text-decoration: underline; text-underline-offset: 4px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px 24px; padding-bottom: 56px; }
+  .box { position: relative; padding: 28px 26px; display: grid; gap: 14px; align-content: start; }
+  .list, .links { list-style: none; margin: 8px 0 0; padding: 0; display: grid; }
+  .list li { display: grid; gap: 2px; padding: 11px 0; border-bottom: 1.5px dashed var(--ru); }
+  .list li:last-child, .links li:last-child { border-bottom: 0; }
+  .org { font-size: 19px; font-weight: 560; }
+  .role { font-size: 15px; }
+  .updated { margin: 8px 0 0; font-size: 22px; color: var(--mu); }
+  dl { margin: 0; display: grid; gap: 12px; font-size: 17px; line-height: 1.5; }
+  dt { font-weight: 600; }
+  dd { margin: 0; color: var(--mu); }
+  .links li { border-bottom: 1.5px dashed var(--ru); }
+  .links a { display: block; padding: 12px 0; font-size: 17px; font-weight: 600; }
+  .colophon { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--mu); }
+  .colophon strong { color: var(--ink); }
+
+  .snaps { padding: 8px 0 64px; display: grid; gap: 28px; }
+  .snaps h2 { margin: 0; font-size: 32px; }
+  .aside { font-size: 24px; color: var(--mu); font-weight: 500; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: flex-start; gap: 36px 24px; padding-top: 8px; }
+</style>

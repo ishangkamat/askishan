@@ -10,10 +10,10 @@ interface Props {
   type?: 'website' | 'article';
   /** Sets data-section on <body> so --section-accent picks up that section's color. */
   section?: SectionId;
-  /** Extra class on <main>, e.g. 'wrap-reading' for the quieter creative layouts. */
+  /** Class for <main>. Defaults to the page-width wrapper. */
   mainClass?: string;
 }
-const { section, mainClass, ...head } = Astro.props;
+const { section, mainClass = 'wrap', ...head } = Astro.props;
 ---
 
 <!doctype html>
@@ -23,8 +23,9 @@ const { section, mainClass, ...head } = Astro.props;
     <slot name="head" />
   </head>
   <body data-section={section}>
+    <a class="sr-only" href="#content">Skip to content</a>
     <Header />
-    <main class:list={['wrap', mainClass]}>
+    <main id="content" class={mainClass}>
       <slot />
     </main>
     <Footer />

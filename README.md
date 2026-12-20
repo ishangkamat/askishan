@@ -16,6 +16,7 @@ Ishan's personal site, a public whiteboard in three sections: **Work** (AI, tech
    - `tags`: topics, e.g. `[cosmology, soccer]`
    - `kind`: `essay`, `op-ed`, `note`, `story` or `poem`. Stories and poems get their own quieter layouts.
    - `featured: true` pins the piece to the home page's Featured slot (newest featured wins; otherwise the newest post).
+   - `note` (optional, stories and poems): a handwritten aside shown under the piece.
    - `draft: true` keeps it off the live site.
 4. Write the body in Markdown. Put images in `public/images/` and reference them as `/images/name.jpg`.
 5. Commit and push to `main`. Cloudflare rebuilds and the post is live in about a minute.
@@ -23,8 +24,10 @@ Ishan's personal site, a public whiteboard in three sections: **Work** (AI, tech
 Other things to edit:
 - Section names and blurbs: `src/lib/sections.ts`
 - Name, tagline, contact email and links: `src/consts.ts`
-- About page: `src/pages/about.md`
-- Section accent colors: `--accent-work`, `--accent-curiosities`, `--accent-fiction-poetry` in `src/styles/global.css`. Anything inside an element with `data-section` gets `--section-accent`.
+- About page (bio, jobs, "Now" card, snapshots): `src/pages/about.astro`
+- Photos: `public/images/`. Logo and favicons: `public/mark.svg`, `public/mark-dark.svg`, `public/favicon*`. Link-preview image: `public/og.png`.
+- Design ("Kitchen Table"): colors, fonts and shared pieces in `src/styles/global.css`. Section accents are `--accent-work`, `--accent-curiosities`, `--accent-fiction-poetry`; anything inside an element with `data-section` gets `--section-accent`. Light and dark themes follow the visitor's system setting, with a toggle in the header.
+- In articles, `<mark>text</mark>` highlights a phrase and `<p class="note">...</p>` adds a handwritten margin note.
 
 ## Running locally
 

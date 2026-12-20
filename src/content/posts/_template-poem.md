@@ -7,6 +7,7 @@ section: fiction-poetry
 tags: [poetry]
 kind: poem
 draft: true
+note: an optional handwritten aside shown under the poem
 ---
 
 Each line you write here
