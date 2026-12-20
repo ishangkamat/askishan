@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, formatDate, kindLabel, tagSlug } from '../../lib/posts';
+
+const posts = await getPosts();
+const byYear = new Map<number, typeof posts>();
+for (const post of posts) {
+  const year = post.data.date.getUTCFullYear();
+  byYear.set(year, [...(byYear.get(year) ?? []), post]);
+}
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+
+<BaseLayout title="Writing" description="Everything I've written, newest first.">
+  <h1>Writing</h1>
+  <p class="meta">{posts.length} {posts.length === 1 ? 'piece' : 'pieces'}. Also available as an <a href="/rss.xml">RSS feed</a>.</p>
+  {tags.length > 0 && (
+    <ul class="tags topics">
+      {tags.map((tag) => <li><a href={`/tags/${tagSlug(tag)}/`}>#{tag}</a></li>)}
+    </ul>
+  )}
+  {[...byYear].map(([year, list]) => (
+    <section>
+      <h2 class="year">{year}</h2>
+      <ul class="archive">
+        {list.map((post) => (
+          <li>
+            <time class="meta" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+            <span class="kind">{kindLabel[post.data.kind]}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  .topics { margin: 1.5rem 0 0; }
+  .year { font-family: var(--sans); font-size: 0.95rem; color: var(--muted); margin: 2.5rem 0 0.75rem; }
+  .archive { list-style: none; padding: 0; margin: 0; }
+  .archive li { display: grid; grid-template-columns: 10rem 1fr auto; gap: 1rem; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid var(--rule); }
+  .archive a { color: var(--fg); text-decoration: none; }
+  .archive a:hover { color: var(--accent); }
+  @media (max-width: 36rem) {
+    .archive li { grid-template-columns: 1fr; gap: 0.1rem; }
+    .archive .kind { display: none; }
+  }
+</style>
