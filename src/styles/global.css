@@ -14,7 +14,7 @@
   /* Section accents. Anything inside an element with data-section gets --section-accent. */
   --accent-work: #2B4C9B;
   --accent-curiosities: #B33A26;
-  --accent-fiction-poetry: #4E6A2A;
+  --accent-creative: #4E6A2A;
   --accent: var(--accent-curiosities);
   --section-accent: var(--accent);
 
@@ -41,7 +41,7 @@
   --code-bg: #2E271F;
   --accent-work: #93AEF2;
   --accent-curiosities: #F0907C;
-  --accent-fiction-poetry: #AFCB80;
+  --accent-creative: #AFCB80;
   color-scheme: dark;
 }
 :root[data-theme='dark'] .astro-code,
@@ -52,7 +52,7 @@
 
 [data-section='work'] { --section-accent: var(--accent-work); }
 [data-section='curiosities'] { --section-accent: var(--accent-curiosities); }
-[data-section='fiction-poetry'] { --section-accent: var(--accent-fiction-poetry); }
+[data-section='creative'] { --section-accent: var(--accent-creative); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }

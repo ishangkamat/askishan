@@ -3,7 +3,7 @@
 title: The title of the story
 description: An optional one-line teaser for the home page and RSS.
 date: 2026-12-20
-section: fiction-poetry
+section: creative
 tags: [fiction]
 kind: story
 note: an optional handwritten aside shown after "fin."

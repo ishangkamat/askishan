@@ -1,6 +1,6 @@
 // Site-wide settings. Edit these to change the name and tagline everywhere.
 export const SITE_TITLE = 'Ask Ishan';
-export const SITE_DESCRIPTION = 'Work, wonder and the odd poem. Ishan’s notebook in public: AI and go-to-market, curiosities, fiction and poetry.';
+export const SITE_DESCRIPTION = 'Ishan’s public-facing journal: work in tech, AI and marketing, curiosities, and creative writing.';
 export const AUTHOR = 'Ishan';
 // Contact details used on /contact/ and in the footer. Leave a value empty to hide it.
 export const CONTACT = {

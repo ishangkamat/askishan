@@ -3,7 +3,7 @@
 # Leave description empty and listings will show the poem's first line instead.
 title: Title of the poem
 date: 2026-12-20
-section: fiction-poetry
+section: creative
 tags: [poetry]
 kind: poem
 draft: true

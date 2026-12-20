@@ -1,22 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { CONTACT } from '../consts';
 
 // Edit the About page here.
 const jobs = [
   { org: 'Frugal', role: 'Head of Growth · now' },
-  { org: 'Tailscale', role: 'Growth' },
+  { org: 'Tailscale', role: 'GTM' },
   { org: 'Stamped.io', role: 'Senior Manager, Lifecycle & Growth' },
   { org: 'Klaviyo', role: 'Marketing Manager, Data Analytics' },
-  { org: 'Vistaprint', role: 'Boston, where it started' },
+  { org: 'Vistaprint', role: 'Boston, Marketing and Analytics' },
 ];
 // The "Now" card only shows once at least one line is filled in.
 const nowUpdated = 'Dec 2026';
 const now = [
-  { label: 'Reading', value: 'Too many books at once, at least one of them about the universe.' },
-  { label: 'Obsessing over', value: 'What AI agents do to the go-to-market playbook.' },
-  { label: 'Learning', value: 'Pot odds, the expensive way.' },
-  { label: 'Watching', value: 'Champions League nights, and the second hand on my watch.' },
+  { label: 'Reading', value: 'Mario Vargas Llosa, Death in the Andes. Hemingway, A Farewell to Arms (my favorite author). James Joyce, Dubliners.' },
+  { label: 'Obsessing over', value: 'Getting Claude to build games. Playing my daily MapTap, Krillion and Farflung. Oh, and watches: building my collection with a few great pieces from Omega, Tissot, Sternglas and Seiko.' },
+  { label: 'Learning', value: 'How to get my chess.com rating up to 2000 (about 200–300 to go).' },
+  { label: 'Watching', value: 'Champions League nights, history documentaries, Modern Family for the 10th time.' },
 ].filter((n) => n.value);
 const snaps = [
   { src: '/images/wfh-supervisor.jpg', alt: 'Ishan on a leather couch with headphones and a laptop, his golden retriever beside him', caption: 'my work-from-home supervisor', width: 330, ratio: '4 / 3', rot: '-2deg', pos: 'center' },
@@ -34,11 +33,16 @@ const snaps = [
       </figure>
     </div>
     <div class="text">
-      <h1 class="fr">Hi. I’m Ishan, and I <span class="hl">ask a lot of questions</span>.</h1>
+      <h1 class="fr">Hi, I’m Ishan, and this is my <span class="hl">public-facing journal</span>.</h1>
       <div class="bio">
-        <p>I’m Head of Growth at Frugal, an AI company. I’ve spent my career on the unglamorous middle of growth: lifecycle, data, and the systems that turn curious visitors into happy customers.</p>
-        <p>This site is my notebook in public. <a href="/work/">Work</a> is where I write about AI and go-to-market. <a href="/curiosities/">Curiosities</a> is for everything else I can’t stop reading about. <a href="/fiction-poetry/">Fiction &amp; Poetry</a> is where I practise saying things I can’t put in a memo.</p>
-        <p>I studied quantitative economics at UMass Amherst and did an MBA later, remotely. I was born in India and live in Toronto.</p>
+        <p>I built this because I wanted a place that can host thoughts that could belong on LinkedIn, Instagram or Substack. I think the cultural gap between work and life has been closing, and it’s an opportunity to create a space where your personal and professional interests can interact. It’s naive to think the line between them is a solid one anyway. For instance, I noticed early in my career that the long hours I spent sitting at poker tables made me more confident (or at least helped me hide my nerves) in decisive career moments. It’s not a fully thought-out theory, but there’s something there.</p>
+        <p>I’ve structured the “content” here to be one of three things:</p>
+        <ol class="sections">
+          <li data-section="work"><a href="/work/">Work</a>: tech, AI, marketing. Topics around the work I do at Frugal today as Head of Growth, and the work I’ve done in the past at companies like Klaviyo, Tailscale and Vistaprint.</li>
+          <li data-section="curiosities"><a href="/curiosities/">Curiosities</a>: this is pretty random, but I’ve realized I have a lot of thoughts that rot away in my head and I’d like to let them out. If you read these you’ll probably find plenty to disagree with. Some opinion pieces on politics, finance, poker, chess, soccer, even cosmology.</li>
+          <li data-section="creative"><a href="/creative/">Creative</a>: I like writing short fiction, flash fiction and poetry so much that I felt this needed a section of its own. I’m not very good, but I like doing it anyway.</li>
+        </ol>
+        <p>I’ll probably start posting this stuff on Substack so people can argue with me there, but I want to avoid other social media platforms since they’re mostly inhabited by bots or bot-like humans.</p>
       </div>
     </div>
   </section>
@@ -57,15 +61,11 @@ const snaps = [
         <dl>{now.map((n) => <div><dt>{n.label}</dt><dd>{n.value}</dd></div>)}</dl>
       </div>
     )}
-    <div class="card box" data-section="fiction-poetry">
-      <span class="tab">Elsewhere</span>
-      <ul class="links">
-        {CONTACT.links.map((l) => <li><a href={l.href} rel="me">{l.label} →</a></li>)}
-        <li><a href="/contact/">Email me →</a></li>
-        <li><a href="/rss.xml">RSS feed →</a></li>
-      </ul>
-      <p class="colophon"><strong>Colophon.</strong> Set in Fraunces, Literata and Caveat. Fast, quiet, and no stock photos.</p>
-    </div>
+    <a class="card box email-card" data-section="creative" href="/contact/">
+      <span class="tab">Say hello</span>
+      <span class="fr email-me">Email me →</span>
+      <span class="muted">Questions, disagreements, recommendations. I reply to most things within a week.</span>
+    </a>
   </section>
 
   <section class="snaps" aria-labelledby="snaps">
@@ -92,19 +92,20 @@ const snaps = [
 
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px 24px; padding-bottom: 56px; }
   .box { position: relative; padding: 28px 26px; display: grid; gap: 14px; align-content: start; }
-  .list, .links { list-style: none; margin: 8px 0 0; padding: 0; display: grid; }
+  .list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; }
   .list li { display: grid; gap: 2px; padding: 11px 0; border-bottom: 1.5px dashed var(--ru); }
-  .list li:last-child, .links li:last-child { border-bottom: 0; }
+  .list li:last-child { border-bottom: 0; }
   .org { font-size: 19px; font-weight: 560; }
   .role { font-size: 15px; }
   .updated { margin: 8px 0 0; font-size: 22px; color: var(--mu); }
   dl { margin: 0; display: grid; gap: 12px; font-size: 17px; line-height: 1.5; }
   dt { font-weight: 600; }
   dd { margin: 0; color: var(--mu); }
-  .links li { border-bottom: 1.5px dashed var(--ru); }
-  .links a { display: block; padding: 12px 0; font-size: 17px; font-weight: 600; }
-  .colophon { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--mu); }
-  .colophon strong { color: var(--ink); }
+  .sections { margin: 0; padding-left: 1.4em; display: grid; gap: .8em; }
+  .sections li::marker { color: var(--section-accent); font-weight: 600; }
+  .sections a { font-weight: 600; color: var(--section-accent); text-decoration: none; }
+  .email-card { padding-top: 40px; }
+  .email-me { font-size: 26px; font-weight: 600; color: var(--section-accent); }
 
   .snaps { padding: 8px 0 64px; display: grid; gap: 28px; }
   .snaps h2 { margin: 0; font-size: 32px; }
