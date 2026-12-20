@@ -1,17 +1,23 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { SECTION_IDS } from './lib/sections';
 
 const posts = defineCollection({
   loader: glob({ base: './src/content/posts', pattern: '**/*.{md,mdx}' }),
   schema: z.object({
     title: z.string(),
-    description: z.string(),
+    // One-sentence dek. Optional for poems, which show their first line instead.
+    description: z.string().default(''),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
+    // Which of the three sections this piece lives in. Topics go in `tags`.
+    section: z.enum(SECTION_IDS),
     tags: z.array(z.string()).default([]),
-    // "essay" for regular articles, "op-ed" for opinion pieces
-    kind: z.enum(['essay', 'op-ed', 'note']).default('essay'),
+    // essay / op-ed / note use the article layout; story and poem get quieter reading layouts.
+    kind: z.enum(['essay', 'op-ed', 'note', 'story', 'poem']).default('essay'),
+    // Pin to the Featured slot on the home page. The newest featured piece wins.
+    featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });

@@ -21,7 +21,7 @@ const { name, posts } = Astro.props as { name: string; posts: Post[] };
 ---
 
 <BaseLayout title={`#${name}`} description={`Writing tagged ${name}.`}>
-  <p class="meta"><a href="/posts/">Writing</a> / tag</p>
+  <p class="meta">Topic</p>
   <h1>#{name}</h1>
   <PostList posts={posts} />
 </BaseLayout>

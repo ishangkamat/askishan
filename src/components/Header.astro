@@ -1,10 +1,11 @@
 ---
 import { SITE_TITLE } from '../consts';
+import { SECTIONS, sectionHref } from '../lib/sections';
 const path = Astro.url.pathname;
 const links = [
-  { href: '/posts/', label: 'Writing' },
-  { href: '/about/', label: 'About' },
-  { href: '/rss.xml', label: 'RSS' },
+  ...SECTIONS.map((s) => ({ href: sectionHref(s.id), label: s.label, section: s.id as string | undefined })),
+  { href: '/about/', label: 'About', section: undefined },
+  { href: '/contact/', label: 'Contact', section: undefined },
 ];
 ---
 
@@ -12,8 +13,8 @@ const links = [
   <div class="wrap bar">
     <a class="brand" href="/">{SITE_TITLE}</a>
     <nav aria-label="Main">
-      {links.map(({ href, label }) => (
-        <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
+      {links.map(({ href, label, section }) => (
+        <a href={href} data-section={section} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
       ))}
     </nav>
   </div>
@@ -21,9 +22,10 @@ const links = [
 
 <style>
   .site-header { border-bottom: 1px solid var(--rule); }
-  .bar { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; padding-bottom: 1.25rem; flex-wrap: wrap; }
+  .bar { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; padding-top: 1.25rem; padding-bottom: 1.25rem; flex-wrap: wrap; }
   .brand { font-weight: 700; font-size: 1.25rem; color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
-  nav { display: flex; gap: 1.25rem; font-family: var(--sans); font-size: 0.9rem; }
-  nav a { color: var(--muted); text-decoration: none; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-family: var(--sans); font-size: 0.9rem; }
+  nav a { color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
   nav a:hover, nav a[aria-current='page'] { color: var(--fg); }
+  nav a[aria-current='page'] { border-bottom-color: var(--section-accent, var(--fg)); }
 </style>

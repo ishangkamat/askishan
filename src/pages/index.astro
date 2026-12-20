@@ -1,25 +1,106 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
-import { getPosts } from '../lib/posts';
-import { SITE_DESCRIPTION } from '../consts';
+import SectionMarker from '../components/SectionMarker.astro';
+import { getPosts, pickFeatured, postHref, teaser, formatDate, kindLabel, tagCounts } from '../lib/posts';
+import { SECTIONS, sectionHref } from '../lib/sections';
+import { AUTHOR, TAGLINE } from '../consts';
 
-const posts = (await getPosts()).slice(0, 8);
+const posts = await getPosts();
+const featured = pickFeatured(posts);
+const latest = posts.filter((p) => p !== featured).slice(0, 6);
+const strips = SECTIONS.map((section) => ({
+  section,
+  posts: posts.filter((p) => p.data.section === section.id).slice(0, 3),
+}));
+const topics = tagCounts(posts);
+const maxCount = Math.max(1, ...topics.map((t) => t.count));
 ---
 
 <BaseLayout>
-  <section class="intro">
-    <h1>Hi, I'm Ishan.</h1>
-    <p>{SITE_DESCRIPTION} Some of it is careful essays, some of it is strong opinions, loosely held. <a href="/about/">More about me</a>.</p>
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">{AUTHOR}</h1>
+    <p class="tagline">{TAGLINE}</p>
+    <ul class="hero-sections">
+      {SECTIONS.map((s) => <li data-section={s.id}><a href={sectionHref(s.id)}>{s.label}</a></li>)}
+    </ul>
   </section>
-  <h2 class="section-title">Latest writing</h2>
-  {posts.length ? <PostList posts={posts} /> : <p class="meta">Nothing published yet. Soon.</p>}
-  <p class="more"><a href="/posts/">All writing &rarr;</a></p>
+
+  {featured && (
+    <section class="featured" data-section={featured.data.section} aria-labelledby="featured-label">
+      <h2 id="featured-label" class="label">Featured</h2>
+      <SectionMarker section={featured.data.section} kind={kindLabel[featured.data.kind]} />
+      <h3><a href={postHref(featured)}>{featured.data.title}</a></h3>
+      {teaser(featured) && <p class="teaser">{teaser(featured)}</p>}
+      <p class="meta"><time datetime={featured.data.date.toISOString()}>{formatDate(featured.data.date)}</time></p>
+    </section>
+  )}
+
+  {latest.length > 0 && (
+    <section class="block" aria-labelledby="latest-label">
+      <h2 id="latest-label" class="label">Latest</h2>
+      <PostList posts={latest} />
+      <p class="more"><a href="/posts/">Everything &rarr;</a></p>
+    </section>
+  )}
+
+  <div class="strips">
+    {strips.map(({ section, posts }) => (
+      <section class="strip" data-section={section.id} aria-labelledby={`strip-${section.id}`}>
+        <div class="strip-head">
+          <h2 id={`strip-${section.id}`}><a href={sectionHref(section.id)}>{section.label}</a></h2>
+          <a class="see-all" href={sectionHref(section.id)}>See all &rarr;</a>
+        </div>
+        {posts.length
+          ? <PostList posts={posts} showSection={false} compact />
+          : <p class="meta">Nothing here yet.</p>}
+      </section>
+    ))}
+  </div>
+
+  {topics.length > 0 && (
+    <section class="block" aria-labelledby="topics-label">
+      <h2 id="topics-label" class="label">Topics</h2>
+      <ul class="tag-cloud">
+        {topics.map((t) => (
+          <li style={`--weight: ${t.count / maxCount}`}>
+            <a href={`/tags/${t.slug}/`}>{t.name}<span class="count"> {t.count}</span></a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </BaseLayout>
 
 <style>
-  .intro { margin-bottom: 3rem; }
-  .intro p { font-size: 1.25rem; color: var(--muted); margin: 0; }
-  .section-title { font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0 0 1.5rem; }
-  .more { font-family: var(--sans); font-size: 0.9rem; margin-top: 2rem; }
+  .label { font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0 0 1.25rem; }
+  .block { margin-top: 3.5rem; }
+
+  .hero { margin-bottom: 3rem; }
+  .hero h1 { font-size: 2.5rem; }
+  .tagline { font-size: 1.25rem; color: var(--muted); margin: 0 0 1.25rem; }
+  .hero-sections { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-family: var(--sans); font-size: 0.95rem; }
+  .hero-sections a { color: var(--fg); text-decoration: none; border-bottom: 2px solid var(--section-accent); }
+
+  .featured { padding: 1.5rem 0 1.75rem; border-top: 3px solid var(--section-accent); border-bottom: 1px solid var(--rule); }
+  .featured .label { margin-bottom: 0.75rem; }
+  .featured h3 { font-size: 1.9rem; margin: 0.35rem 0 0.5rem; }
+  .featured h3 a { color: var(--fg); text-decoration: none; }
+  .featured h3 a:hover { color: var(--section-accent); }
+  .featured .teaser { font-size: 1.2rem; color: var(--muted); margin: 0 0 0.5rem; }
+  .featured .meta { margin: 0; }
+
+  .more { font-family: var(--sans); font-size: 0.9rem; margin-top: 1.25rem; }
+
+  .strips { margin-top: 3.5rem; display: grid; gap: 2.5rem; }
+  .strip { border-top: 3px solid var(--section-accent); padding-top: 1rem; }
+  .strip-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; }
+  .strip-head h2 { margin: 0; font-size: 1.25rem; }
+  .strip-head h2 a { color: var(--fg); text-decoration: none; }
+  .see-all { font-family: var(--sans); font-size: 0.85rem; color: var(--section-accent); text-decoration: none; }
+
+  .tag-cloud { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: baseline; font-family: var(--sans); }
+  .tag-cloud a { color: var(--fg); text-decoration: none; font-size: calc(0.85rem + 0.6rem * var(--weight)); }
+  .tag-cloud a:hover { color: var(--accent); }
+  .count { color: var(--muted); font-size: 0.75em; }
 </style>

@@ -1,0 +1,20 @@
+---
+import { render } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+import StoryLayout from '../../layouts/StoryLayout.astro';
+import PoemLayout from '../../layouts/PoemLayout.astro';
+import { getPosts, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { section: post.data.section, slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+const Layout = post.data.kind === 'poem' ? PoemLayout : post.data.kind === 'story' ? StoryLayout : PostLayout;
+---
+
+<Layout post={post}>
+  <Content />
+</Layout>

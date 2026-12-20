@@ -1,0 +1,34 @@
+---
+// Quietest layout, for poems: line breaks kept as written, generous whitespace,
+// almost no chrome. Each line of the Markdown is a line of the poem; a blank
+// line starts a new stanza.
+import BaseLayout from './BaseLayout.astro';
+import PostHeadMeta from '../components/PostHeadMeta.astro';
+import { formatDate, teaser, type Post } from '../lib/posts';
+import { getSection, sectionHref } from '../lib/sections';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { title, date, section } = post.data;
+---
+
+<BaseLayout title={title} description={teaser(post)} type="article" section={section} mainClass="wrap-reading">
+  <PostHeadMeta slot="head" post={post} />
+  <article class="poem">
+    <h1>{title}</h1>
+    <div class="poem-body">
+      <slot />
+    </div>
+    <p class="meta"><time datetime={date.toISOString()}>{formatDate(date)}</time></p>
+  </article>
+  <p class="back"><a href={sectionHref(section)}>&larr; {getSection(section).label}</a></p>
+</BaseLayout>
+
+<style>
+  .poem { padding: 2rem 0 1rem; }
+  h1 { font-size: 1.6rem; font-weight: 600; margin-bottom: 2.5rem; }
+  .poem-body :global(p) { white-space: pre-line; margin: 0 0 1.6em; line-height: 1.75; }
+  .meta { margin-top: 3rem; }
+  .back { font-family: var(--sans); font-size: 0.85rem; margin-top: 3rem; }
+  .back a { color: var(--muted); text-decoration: none; }
+</style>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACT } from '../consts';
+// Edit the email and links in src/consts.ts.
+---
+
+<BaseLayout title="Contact" description="How to get in touch.">
+  <h1>Contact</h1>
+  <div class="prose">
+    <p>Want to argue with something I wrote, suggest a topic, or just say hello? I'd like to hear from you.</p>
+    {CONTACT.email
+      ? <p>Email me at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>
+      : <p class="meta">Contact details coming soon.</p>}
+    {CONTACT.links.length > 0 && (
+      <ul>
+        {CONTACT.links.map((l) => <li><a href={l.href} rel="me">{l.label}</a></li>)}
+      </ul>
+    )}
+    <p>You can also follow along with the <a href="/rss.xml">RSS feed</a>.</p>
+  </div>
+</BaseLayout>

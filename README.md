@@ -1,20 +1,30 @@
 # askishan.com
 
-Ishan's personal site: essays, op-eds and notes. Built with [Astro](https://astro.build) and served as a static site on Cloudflare Workers.
+Ishan's personal site, a public whiteboard in three sections: **Work** (AI, tech, GTM), **Curiosities** (cosmology, soccer, politics, horology, finance, poker...) and **Fiction & Poetry**. Built with [Astro](https://astro.build) and served as a static site on Cloudflare Workers.
 
 ## Writing a post
 
-1. Copy `src/content/posts/_template.md` to `src/content/posts/your-post-slug.md`. The file name becomes the URL (`/posts/your-post-slug/`).
-2. Fill in the front matter:
-   - `title`, `description` (one sentence, used on the home page, in RSS and in link previews)
+1. Copy a template in `src/content/posts/`:
+   - `_template-article.md` for essays, op-eds and notes
+   - `_template-story.md` for short stories
+   - `_template-poem.md` for poems (line breaks are kept as written)
+2. Name the file after the URL you want. `my-take.md` with `section: work` lives at `/work/my-take/`.
+3. Fill in the front matter:
+   - `title`, `description` (one-sentence dek; optional for poems, which show their first line instead)
    - `date` (YYYY-MM-DD), optional `updated`
-   - `kind`: `essay`, `op-ed` or `note`
-   - `tags`: a list, e.g. `[politics, tech]`
-   - `draft: true` keeps it off the live site. Remove it (or set `false`) to publish.
-3. Write the body in Markdown. Put images in `public/images/` and reference them as `/images/name.jpg`.
-4. Commit and push to `main`. Cloudflare rebuilds and the post is live in about a minute.
+   - `section`: `work`, `curiosities` or `fiction-poetry` (exactly one)
+   - `tags`: topics, e.g. `[cosmology, soccer]`
+   - `kind`: `essay`, `op-ed`, `note`, `story` or `poem`. Stories and poems get their own quieter layouts.
+   - `featured: true` pins the piece to the home page's Featured slot (newest featured wins; otherwise the newest post).
+   - `draft: true` keeps it off the live site.
+4. Write the body in Markdown. Put images in `public/images/` and reference them as `/images/name.jpg`.
+5. Commit and push to `main`. Cloudflare rebuilds and the post is live in about a minute.
 
-Edit the About page in `src/pages/about.md` and the site name/tagline in `src/consts.ts`.
+Other things to edit:
+- Section names and blurbs: `src/lib/sections.ts`
+- Name, tagline, contact email and links: `src/consts.ts`
+- About page: `src/pages/about.md`
+- Section accent colors: `--accent-work`, `--accent-curiosities`, `--accent-fiction-poetry` in `src/styles/global.css`. Anything inside an element with `data-section` gets `--section-accent`.
 
 ## Running locally
 

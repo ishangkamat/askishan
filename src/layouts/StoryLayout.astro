@@ -1,0 +1,42 @@
+---
+// Quieter reading layout for short stories: narrower column, centered title,
+// no dek block or reading-time chrome, a simple end mark.
+import BaseLayout from './BaseLayout.astro';
+import PostTags from '../components/PostTags.astro';
+import PostHeadMeta from '../components/PostHeadMeta.astro';
+import { formatDate, teaser, type Post } from '../lib/posts';
+import { getSection, sectionHref } from '../lib/sections';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { title, date, tags, section } = post.data;
+---
+
+<BaseLayout title={title} description={teaser(post)} type="article" section={section} mainClass="wrap-reading">
+  <PostHeadMeta slot="head" post={post} />
+  <article class="story">
+    <header>
+      <h1>{title}</h1>
+      <p class="meta"><time datetime={date.toISOString()}>{formatDate(date)}</time></p>
+    </header>
+    <div class="prose story-body">
+      <slot />
+    </div>
+    <p class="end-mark" aria-hidden="true">&#8258;</p>
+    {tags.length > 0 && <footer><PostTags tags={tags} /></footer>}
+  </article>
+  <p class="back"><a href={sectionHref(section)}>&larr; {getSection(section).label}</a></p>
+</BaseLayout>
+
+<style>
+  header { text-align: center; margin: 1rem 0 3rem; }
+  h1 { font-size: 2.1rem; font-weight: 600; }
+  .story-body :global(p) { margin: 0; text-indent: 1.5em; }
+  .story-body :global(p:first-child), .story-body :global(hr + p) { text-indent: 0; }
+  .story-body :global(hr) { border: 0; text-align: center; margin: 2rem 0; }
+  .story-body :global(hr)::after { content: '* * *'; color: var(--muted); letter-spacing: 0.5em; }
+  .end-mark { text-align: center; color: var(--section-accent); margin: 2.5rem 0; }
+  footer { display: flex; justify-content: center; }
+  .back { font-family: var(--sans); font-size: 0.85rem; text-align: center; margin-top: 3rem; }
+  .back a { color: var(--muted); text-decoration: none; }
+</style>

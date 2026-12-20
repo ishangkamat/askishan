@@ -9,6 +9,12 @@
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --measure: 40rem;
+  --measure-reading: 34rem; /* narrower column for stories and poems */
+  /* Section accents. Placeholder values; the visual redesign will set these. */
+  --accent-work: #1f5fa8;
+  --accent-curiosities: #b4441c;
+  --accent-fiction-poetry: #6b4c9a;
+  --section-accent: var(--accent);
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -19,6 +25,9 @@
     --rule: #2e2c28;
     --accent: #f08a5d;
     --code-bg: #211f1c;
+    --accent-work: #7fb0e8;
+    --accent-curiosities: #f08a5d;
+    --accent-fiction-poetry: #b79ae0;
   }
   .astro-code, .astro-code span {
     color: var(--shiki-dark) !important;
@@ -39,8 +48,14 @@ body {
 }
 .wrap { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem; }
 main.wrap { padding-top: 3rem; padding-bottom: 4rem; }
+main.wrap-reading { max-width: var(--measure-reading); }
 
-a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+/* Anything inside (or on) an element with data-section uses that section's accent. */
+[data-section='work'] { --section-accent: var(--accent-work); }
+[data-section='curiosities'] { --section-accent: var(--accent-curiosities); }
+[data-section='fiction-poetry'] { --section-accent: var(--accent-fiction-poetry); }
+
+a { color: var(--section-accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
 h1 { font-size: 2.25rem; margin: 0 0 0.5rem; }
@@ -51,7 +66,7 @@ img { max-width: 100%; height: auto; border-radius: 4px; }
 blockquote {
   margin: 1.75rem 0;
   padding: 0 0 0 1.25rem;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--section-accent);
   color: var(--muted);
   font-style: italic;
 }
