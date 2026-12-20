@@ -14,7 +14,7 @@ export interface Section {
   /** Optional handwritten note under the intro on the section page. */
   note?: string;
   /** Optional taped photo on the section page. Put the file in public/images/. */
-  photo?: { src: string; alt: string; caption: string };
+  photo?: { src: string; alt: string; caption: string; pos?: string };
 }
 
 export const SECTIONS: Section[] = [
@@ -24,6 +24,7 @@ export const SECTIONS: Section[] = [
     numeral: 'Section I',
     blurb: 'Tech, AI and marketing, from the inside.',
     intro: 'Tech, AI and marketing. Topics from my work at Frugal today as Head of Growth, and from the companies before it, like Klaviyo, Tailscale and Vistaprint.',
+    photo: { src: '/images/work-suit.jpg', alt: 'Ishan in a navy suit, hands in pockets', caption: 'Suited up, occasionally.', pos: 'center 30%' },
   },
   {
     id: 'curiosities',
@@ -31,7 +32,7 @@ export const SECTIONS: Section[] = [
     numeral: 'Section II',
     blurb: 'Politics, finance, poker, chess, soccer, even cosmology.',
     intro: 'Thoughts that would otherwise rot away in my head. Opinion pieces on politics, finance, poker, chess, soccer, even cosmology. You’ll probably find plenty to disagree with.',
-    photo: { src: '/images/machu-picchu.jpg', alt: 'Ishan looking up at the peaks above Machu Picchu', caption: 'Machu Picchu. Rabbit holes, mostly.' },
+    photo: { src: '/images/poker-chips.jpg', alt: 'Stacks of red poker chips and a drink on a green felt table at Encore Boston Harbor', caption: 'Research, technically.', pos: 'center 40%' },
   },
   {
     id: 'creative',
@@ -40,6 +41,7 @@ export const SECTIONS: Section[] = [
     blurb: 'Short fiction, flash fiction and poetry.',
     intro: 'Short fiction, flash fiction and poetry. I’m not very good, but I like doing it anyway.',
     note: 'No AI is used in any of these pieces. Every word is mine.',
+    photo: { src: '/images/cafe-reading.jpg', alt: 'An open paperback at a café table with a glass of red wine and a bowl of pasta', caption: 'Where most of it starts.', pos: 'center 60%' },
   },
 ];
 
