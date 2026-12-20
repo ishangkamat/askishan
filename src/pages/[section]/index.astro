@@ -32,7 +32,7 @@ const meta = (p: Post) => (p.data.soon ? 'Coming soon' : p.data.kind === 'poem' 
     {section.photo && (
       <div class="hero-photo">
         <figure class="polaroid" style="width:260px;transform:rotate(-2.5deg)">
-          <img src={section.photo.src} alt={section.photo.alt} width="236" height="236" style={`aspect-ratio:1/1;object-position:${section.photo.pos ?? 'center'}`} />
+          <img src={section.photo.src} alt={section.photo.alt} width="236" height="236" style={`aspect-ratio:${section.photo.ratio ?? '1 / 1'};object-position:${section.photo.pos ?? 'center'}`} />
           <figcaption>{section.photo.caption}</figcaption>
         </figure>
       </div>

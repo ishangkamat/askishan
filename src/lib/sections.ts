@@ -14,7 +14,7 @@ export interface Section {
   /** Optional handwritten note under the intro on the section page. */
   note?: string;
   /** Optional taped photo on the section page. Put the file in public/images/. */
-  photo?: { src: string; alt: string; caption: string; pos?: string };
+  photo?: { src: string; alt: string; caption: string; pos?: string; ratio?: string };
 }
 
 export const SECTIONS: Section[] = [
@@ -24,7 +24,7 @@ export const SECTIONS: Section[] = [
     numeral: 'Section I',
     blurb: 'Tech, AI and marketing, from the inside.',
     intro: 'Tech, AI and marketing. Topics from my work at Frugal today as Head of Growth, and from the companies before it, like Klaviyo, Tailscale and Vistaprint.',
-    photo: { src: '/images/work-suit.jpg', alt: 'Ishan in a navy suit, hands in pockets', caption: 'Suited up, occasionally.', pos: 'center 30%' },
+    photo: { src: '/images/work-suit.jpg', alt: 'Ishan in a navy suit and white shirt, hands in pockets, on a pale blue background', caption: 'Suited up, occasionally.', pos: 'center top', ratio: '4 / 5' },
   },
   {
     id: 'curiosities',
