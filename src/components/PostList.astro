@@ -1,7 +1,7 @@
 ---
 // "Lately"-style list: colored dot, "Section — topic", title, dek (a poem's
 // first line), handwritten date.
-import { postHref, shortDate, teaser, topicLabel, type Post } from '../lib/posts';
+import { listDate, postHref, teaser, topicLabel, type Post } from '../lib/posts';
 import { getSection } from '../lib/sections';
 
 interface Props { posts: Post[]; showSection?: boolean }
@@ -10,14 +10,14 @@ const { posts, showSection = true } = Astro.props;
 
 <ul class="feed">
   {posts.map((post) => (
-    <li data-section={post.data.section}>
+    <li data-section={post.data.section} class:list={{ soon: post.data.soon }}>
       <span class="dot" aria-hidden="true"></span>
       <div class="body">
         <p class="kicker">{showSection ? `${getSection(post.data.section).label} — ${topicLabel(post)}` : topicLabel(post)}{post.data.draft && ' · draft'}</p>
         <h3 class="fr"><a href={postHref(post)}>{post.data.title}</a></h3>
         {teaser(post) && <p class:list={['dek', { 'first-line': post.data.kind === 'poem' && !post.data.description }]}>{teaser(post)}</p>}
       </div>
-      <time class="hw date" datetime={post.data.date.toISOString()}>{shortDate(post.data.date)}</time>
+      <time class="hw date" datetime={post.data.date.toISOString()}>{listDate(post)}</time>
     </li>
   ))}
 </ul>
@@ -31,6 +31,8 @@ const { posts, showSection = true } = Astro.props;
   h3 { margin: 0; font-size: clamp(21px, 2.8vw, 25px); font-weight: 560; line-height: 1.22; }
   .dek { margin: 0; font-size: 16px; line-height: 1.55; color: var(--mu); }
   .first-line { font-style: italic; }
+  .soon .dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--section-accent); }
+  .soon .date { color: var(--section-accent); }
   .date { margin: 0; font-size: 21px; color: var(--mu); white-space: nowrap; }
   @media (max-width: 520px) {
     li { grid-template-columns: 16px minmax(0, 1fr); }

@@ -4,13 +4,14 @@ import BaseLayout from './BaseLayout.astro';
 import PostTags from '../components/PostTags.astro';
 import PostHeadMeta from '../components/PostHeadMeta.astro';
 import MoreNav from '../components/MoreNav.astro';
+import ComingSoon from '../components/ComingSoon.astro';
 import { kindLabel, longDate, minutes, teaser, type Post } from '../lib/posts';
 import { getSection, sectionHref } from '../lib/sections';
 import { AUTHOR } from '../consts';
 
 interface Props { post: Post }
 const { post } = Astro.props;
-const { title, date, updated, tags, kind, section, draft } = post.data;
+const { title, date, updated, tags, kind, section, draft, soon } = post.data;
 const description = teaser(post);
 const mins = minutes(post.body);
 ---
@@ -25,14 +26,16 @@ const mins = minutes(post.body);
       <img src="/images/ishan-avatar.jpg" alt="" width="48" height="48" />
       <p>
         <span class="author">{AUTHOR}</span><br />
-        <time datetime={date.toISOString()}>{longDate(date)}</time> · {mins} minute read
+        {soon ? 'Coming soon' : <><time datetime={date.toISOString()}>{longDate(date)}</time> · {mins} minute read</>}
         {updated && <> · updated <time datetime={updated.toISOString()}>{longDate(updated)}</time></>}
       </p>
     </div>
-    <div class="prose article-body">
-      <slot />
-      <p class="hw signoff" aria-hidden="true">— I.</p>
-    </div>
+    {soon ? <ComingSoon /> : (
+      <div class="prose article-body">
+        <slot />
+        <p class="hw signoff" aria-hidden="true">— I.</p>
+      </div>
+    )}
     {tags.length > 0 && <div class="tags"><PostTags tags={tags} /></div>}
     <div class="more"><MoreNav post={post} label="More essays" /></div>
   </article>

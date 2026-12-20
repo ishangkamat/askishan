@@ -14,7 +14,13 @@ export async function getPosts(section?: SectionId): Promise<Post[]> {
 
 /** The pinned piece for the home page: newest with `featured: true`, else the newest post. */
 export function pickFeatured(posts: Post[]): Post | undefined {
-  return posts.find((p) => p.data.featured) ?? posts[0];
+  const written = posts.filter((p) => !p.data.soon);
+  return written.find((p) => p.data.featured) ?? written[0];
+}
+
+/** Date label for listings: "18 Dec", or "soon" for placeholders. */
+export function listDate(post: Post): string {
+  return post.data.soon ? 'soon' : shortDate(post.data.date);
 }
 
 export function postHref(post: Post): string {

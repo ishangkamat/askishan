@@ -4,7 +4,7 @@ import { getPosts, postHref, teaser } from '../lib/posts';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 
 export async function GET(context: APIContext) {
-  const posts = await getPosts();
+  const posts = (await getPosts()).filter((p) => !p.data.soon);
   return rss({
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,

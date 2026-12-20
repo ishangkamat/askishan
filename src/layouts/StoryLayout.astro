@@ -6,24 +6,30 @@ import PostTags from '../components/PostTags.astro';
 import PostHeadMeta from '../components/PostHeadMeta.astro';
 import MoreNav from '../components/MoreNav.astro';
 import HandNote from '../components/HandNote.astro';
+import ComingSoon from '../components/ComingSoon.astro';
 import { longDate, minutes, teaser, type Post } from '../lib/posts';
 import { sectionHref } from '../lib/sections';
 
 interface Props { post: Post }
 const { post } = Astro.props;
-const { title, date, tags, section, note, draft } = post.data;
+const { title, date, tags, section, note, draft, soon } = post.data;
+const form = tags.find((t) => /fiction/i.test(t)) ?? 'short story';
 ---
 
 <BaseLayout title={title} description={teaser(post)} type="article" section={section} mainClass="story-main">
   <PostHeadMeta slot="head" post={post} />
   <article class="story">
-    <a class="pill" href={sectionHref(section)}><span class="dot"></span>Fiction · short story{draft && ' · draft'}</a>
+    <a class="pill" href={sectionHref(section)}><span class="dot"></span>Fiction · {form.toLowerCase()}{draft && ' · draft'}</a>
     <h1 class="fr">{title}</h1>
-    <p class="meta"><time datetime={date.toISOString()}>{longDate(date)}</time> · {minutes(post.body)} minute read</p>
-    <div class="story-body">
-      <slot />
-    </div>
-    <p class="hw fin" aria-hidden="true">fin.</p>
+    <p class="meta">{soon ? 'Coming soon' : <><time datetime={date.toISOString()}>{longDate(date)}</time> · {minutes(post.body)} minute read</>}</p>
+    {soon ? <ComingSoon /> : (
+      <>
+        <div class="story-body">
+          <slot />
+        </div>
+        <p class="hw fin" aria-hidden="true">fin.</p>
+      </>
+    )}
     {note && <HandNote text={note} />}
     {tags.length > 0 && <div class="tags"><PostTags tags={tags} /></div>}
     <div class="more"><MoreNav post={post} label="More fiction" /></div>

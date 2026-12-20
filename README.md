@@ -17,6 +17,7 @@ Ishan's public-facing journal, in three sections: **Work** (tech, AI, marketing)
    - `kind`: `essay`, `op-ed`, `note`, `story` or `poem`. Stories and poems get their own quieter layouts.
    - `featured: true` pins the piece to the home page's Featured slot (newest featured wins; otherwise the newest post).
    - `note` (optional, stories and poems): a handwritten aside shown under the piece.
+   - `soon: true` publishes a placeholder: a title card with tags that links to a "coming soon" page. Write the body and delete the line when the piece is ready.
    - `draft: true` keeps it off the live site.
 4. Write the body in Markdown. Put images in `public/images/` and reference them as `/images/name.jpg`.
 5. Commit and push to `main`. Cloudflare rebuilds and the post is live in about a minute.

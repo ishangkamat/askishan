@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPosts, postHref, shortDate, minutes, teaser, topicLabel, tagSlug, type Post } from '../../lib/posts';
+import { getPosts, postHref, listDate, minutes, teaser, topicLabel, tagSlug, type Post } from '../../lib/posts';
 import { SECTIONS, type Section } from '../../lib/sections';
 
 export function getStaticPaths() {
@@ -18,7 +18,7 @@ for (const p of posts) {
 }
 const topics = [...counts].sort((a, b) => b[1].n - a[1].n);
 const rots = ['-.4deg', '.3deg', '0deg', '.5deg', '-.2deg'];
-const meta = (p: Post) => (p.data.kind === 'poem' ? 'Poem' : `${minutes(p.body)} min read`);
+const meta = (p: Post) => (p.data.soon ? 'Coming soon' : p.data.kind === 'poem' ? 'Poem' : `${minutes(p.body)} min read`);
 ---
 
 <BaseLayout title={section.label} description={section.intro} section={section.id}>
@@ -27,6 +27,7 @@ const meta = (p: Post) => (p.data.kind === 'poem' ? 'Poem' : `${minutes(p.body)}
       <p class="label">{section.numeral}</p>
       <h1 class="fr">{section.label}</h1>
       <p class="intro">{section.intro}</p>
+      {section.note && <p class="hw section-note">{section.note}</p>}
     </div>
     {section.photo && (
       <div class="hero-photo">
@@ -48,10 +49,10 @@ const meta = (p: Post) => (p.data.kind === 'poem' ? 'Poem' : `${minutes(p.body)}
   {posts.length > 0 ? (
     <section class="grid" aria-label="Pieces">
       {posts.map((p, i) => (
-        <article class="card piece" data-topic={tagSlug(topicLabel(p))} style={`transform:rotate(${rots[i % rots.length]})`}>
+        <article class:list={['card piece', { soon: p.data.soon }]} data-topic={tagSlug(topicLabel(p))} style={`transform:rotate(${rots[i % rots.length]})`}>
           <div class="top">
             <span class="topic"><span class="dot"></span>{topicLabel(p)}{p.data.draft && ' · draft'}</span>
-            <time class="hw" datetime={p.data.date.toISOString()}>{shortDate(p.data.date)}</time>
+            <time class="hw" datetime={p.data.date.toISOString()}>{listDate(p)}</time>
           </div>
           <h2 class="fr"><a href={postHref(p)}>{p.data.title}</a></h2>
           {teaser(p) && <p class:list={['dek', { 'first-line': p.data.kind === 'poem' && !p.data.description }]}>{teaser(p)}</p>}
@@ -85,6 +86,9 @@ const meta = (p: Post) => (p.data.kind === 'poem' ? 'Poem' : `${minutes(p.body)}
   .label { margin: 0; justify-self: start; padding: 8px 14px; border-radius: 10px 10px 10px 2px; background: var(--section-accent); color: var(--bg); font-size: 14px; font-weight: 600; }
   h1 { margin: 0; font-size: clamp(46px, 8vw, 84px); font-weight: 620; line-height: 1; letter-spacing: -.03em; }
   .intro { margin: 0; max-width: 620px; font-size: 20px; line-height: 1.6; color: var(--mu); }
+  .section-note { margin: 0; font-size: 26px; line-height: 1.15; color: var(--section-accent); transform: rotate(-1.5deg); transform-origin: left; }
+  .piece.soon { background: transparent; box-shadow: none; border: 1.5px dashed var(--ru); }
+  .piece.soon .mins { color: var(--section-accent); font-weight: 600; }
   .hero-photo { flex: 1 1 220px; display: flex; justify-content: center; }
 
   .filters { display: flex; flex-wrap: wrap; gap: 10px; padding: 28px 0 8px; }

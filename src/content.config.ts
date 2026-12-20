@@ -20,6 +20,8 @@ const posts = defineCollection({
     featured: z.boolean().default(false),
     // Optional handwritten aside shown under the piece, e.g. "written on the train home".
     note: z.string().optional(),
+    // Published as a title card with a "coming soon" page until the piece is written.
+    soon: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });
