@@ -7,6 +7,6 @@ export const CONTACT = {
   email: 'hello@askishan.com',
   links: [
     // { label: 'X', href: 'https://x.com/...' },
-    // { label: 'LinkedIn', href: 'https://linkedin.com/in/...' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ishan-kamat-984503146/' },
   ] as { label: string; href: string }[],
 };
