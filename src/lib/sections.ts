@@ -11,6 +11,8 @@ export interface Section {
   blurb: string;
   /** Longer intro on the section page. */
   intro: string;
+  /** Optional handwritten note under the intro on the section page. */
+  note?: string;
   /** Optional taped photo on the section page. Put the file in public/images/. */
   photo?: { src: string; alt: string; caption: string };
 }
@@ -37,6 +39,7 @@ export const SECTIONS: Section[] = [
     numeral: 'Section III',
     blurb: 'Short fiction, flash fiction and poetry.',
     intro: 'Short fiction, flash fiction and poetry. I’m not very good, but I like doing it anyway.',
+    note: 'No AI is used in any of these pieces. Every word is mine.',
   },
 ];
 

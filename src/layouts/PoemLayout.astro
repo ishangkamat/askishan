@@ -6,12 +6,13 @@ import PostTags from '../components/PostTags.astro';
 import PostHeadMeta from '../components/PostHeadMeta.astro';
 import MoreNav from '../components/MoreNav.astro';
 import HandNote from '../components/HandNote.astro';
+import ComingSoon from '../components/ComingSoon.astro';
 import { shortDate, teaser, type Post } from '../lib/posts';
 import { sectionHref } from '../lib/sections';
 
 interface Props { post: Post }
 const { post } = Astro.props;
-const { title, date, tags, section, note, draft } = post.data;
+const { title, date, tags, section, note, draft, soon } = post.data;
 const year = date.getUTCFullYear();
 ---
 
@@ -21,9 +22,7 @@ const year = date.getUTCFullYear();
     <a class="pill" href={sectionHref(section)}><span class="dot"></span>A poem{draft && ' · draft'}</a>
     <h1 class="fr">{title}</h1>
     <p class="hw date"><time datetime={date.toISOString()}>{shortDate(date)} {year}</time></p>
-    <div class="fr poem-body">
-      <slot />
-    </div>
+    {soon ? <ComingSoon /> : <div class="fr poem-body"><slot /></div>}
     {note && <HandNote text={note} />}
     {tags.length > 0 && <div class="tags"><PostTags tags={tags} /></div>}
     <MoreNav post={post} label="More poems" />
