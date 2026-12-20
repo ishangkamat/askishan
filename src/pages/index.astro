@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
+import { SITE_DESCRIPTION } from '../consts';
+
+const posts = (await getPosts()).slice(0, 8);
+---
+
+<BaseLayout>
+  <section class="intro">
+    <h1>Hi, I'm Ishan.</h1>
+    <p>{SITE_DESCRIPTION} Some of it is careful essays, some of it is strong opinions, loosely held. <a href="/about/">More about me</a>.</p>
+  </section>
+  <h2 class="section-title">Latest writing</h2>
+  {posts.length ? <PostList posts={posts} /> : <p class="meta">Nothing published yet. Soon.</p>}
+  <p class="more"><a href="/posts/">All writing &rarr;</a></p>
+</BaseLayout>
+
+<style>
+  .intro { margin-bottom: 3rem; }
+  .intro p { font-size: 1.25rem; color: var(--muted); margin: 0; }
+  .section-title { font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0 0 1.5rem; }
+  .more { font-family: var(--sans); font-size: 0.9rem; margin-top: 2rem; }
+</style>
