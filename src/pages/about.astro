@@ -3,11 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 // Edit the About page here.
 const jobs = [
-  { org: 'Frugal', role: 'Head of Growth · now' },
-  { org: 'Tailscale', role: 'GTM' },
-  { org: 'Stamped.io', role: 'Senior Manager, Lifecycle & Growth' },
-  { org: 'Klaviyo', role: 'Marketing Manager, Data Analytics' },
-  { org: 'Vistaprint', role: 'Boston, Marketing and Analytics' },
+  { org: 'Frugal', role: 'Head of Growth · now', place: 'Toronto' },
+  { org: 'Tailscale', role: 'GTM', place: 'Toronto' },
+  { org: 'Stamped.io', role: 'Senior Manager, Lifecycle & Growth', place: 'Toronto' },
+  { org: 'Klaviyo', role: 'Marketing Manager, Data Analytics', place: 'Boston' },
+  { org: 'Vistaprint', role: 'Marketing and Analytics', place: 'Boston' },
 ];
 // The "Now" card only shows once at least one line is filled in.
 const nowUpdated = 'Dec 2026';
@@ -17,15 +17,20 @@ const now = [
   { label: 'Learning', value: 'How to get my chess.com rating up to 2000 (about 200–300 to go).' },
   { label: 'Watching', value: 'Champions League nights, history documentaries, Modern Family for the 10th time.' },
 ].filter((n) => n.value);
+// A messy wall of polaroids. x, y (top left corner) and w (width) are pixels on a
+// 1032 x WALL_HEIGHT wall, rot is degrees, and a higher z sits on top.
+const WALL_WIDTH = 1032;
+const WALL_HEIGHT = 780;
+const pct = (n: number, of: number) => `${((n / of) * 100).toFixed(2)}%`;
 const snaps = [
-  { src: '/images/wfh-supervisor.jpg', alt: 'Ishan on a leather couch with headphones and a laptop, his golden retriever beside him', caption: 'my work-from-home supervisor', width: 260, ratio: '4 / 3', rot: '-2deg', pos: 'center' },
-  { src: '/images/machu-picchu.jpg', alt: 'Ishan looking up at the peaks above Machu Picchu', caption: 'Machu Picchu, Peru', width: 225, ratio: '1 / 1', rot: '1.5deg', pos: 'center' },
-  { src: '/images/istanbul.jpg', alt: 'Ishan in a tan sherpa jacket inside Hagia Sophia, chandeliers and calligraphy roundels behind him', caption: 'Hagia Sophia, Istanbul', width: 200, ratio: '4 / 5', rot: '-1deg', pos: 'center 40%' },
-  { src: '/images/forest-hike.jpg', alt: 'Ishan with a backpack on a forest trail, looking up at tall evergreens and ferns', caption: 'very green Vancouver', width: 225, ratio: '4 / 5', rot: '-1.5deg', pos: 'center 60%' },
-  { src: '/images/kashmir-horses.jpg', alt: 'Ishan and a friend on horseback on a path lined with snow and tall evergreens', caption: 'on horseback in Kashmir', width: 230, ratio: '4 / 5', rot: '1.5deg', pos: 'center bottom' },
-  { src: '/images/agafay-quad.jpg', alt: 'Ishan smiling on a blue quad bike in a red, stony desert', caption: 'Agafay Desert, Morocco', width: 225, ratio: '4 / 5', rot: '-2deg', pos: 'center 75%' },
-  { src: '/images/lokrum.jpg', alt: 'A towel and a cap laid out on a rock beside clear blue sea', caption: 'Lokrum Island, Croatia', width: 220, ratio: '4 / 5', rot: '1.5deg', pos: 'center bottom' },
-  { src: '/images/mexico-city.jpg', alt: 'Ishan and a friend smiling in front of the Palacio de Bellas Artes at dusk', caption: 'Mexico City', width: 220, ratio: '4 / 5', rot: '-1deg', pos: 'center' },
+  { src: '/images/wfh-supervisor.jpg', alt: 'Ishan on a leather couch with headphones and a laptop, his golden retriever beside him', caption: 'my work-from-home supervisor', x: 0, y: 22, w: 345, rot: -4, z: 1, ratio: '4 / 3', pos: 'center' },
+  { src: '/images/machu-picchu.jpg', alt: 'Ishan looking up at the peaks above Machu Picchu', caption: 'Machu Picchu, Peru', x: 318, y: 0, w: 238, rot: 3.5, z: 2, ratio: '1 / 1', pos: 'center' },
+  { src: '/images/istanbul.jpg', alt: 'Ishan in a tan sherpa jacket inside Hagia Sophia, chandeliers and calligraphy roundels behind him', caption: 'Hagia Sophia, Istanbul', x: 548, y: 46, w: 205, rot: -2.5, z: 3, ratio: '4 / 5', pos: 'center 40%' },
+  { src: '/images/forest-hike.jpg', alt: 'Ishan with a backpack on a forest trail, looking up at tall evergreens and ferns', caption: 'very green Vancouver', x: 752, y: 8, w: 272, rot: 2.5, z: 1, ratio: '4 / 5', pos: 'center 60%' },
+  { src: '/images/kashmir-horses.jpg', alt: 'Ishan and a friend on horseback on a path lined with snow and tall evergreens', caption: 'on horseback in Kashmir', x: 34, y: 356, w: 290, rot: 2.5, z: 3, ratio: '4 / 5', pos: 'center bottom' },
+  { src: '/images/agafay-quad.jpg', alt: 'Ishan smiling on a blue quad bike in a red, stony desert', caption: 'Agafay Desert, Morocco', x: 318, y: 274, w: 218, rot: -5, z: 4, ratio: '4 / 5', pos: 'center 75%' },
+  { src: '/images/lokrum.jpg', alt: 'A towel and a cap laid out on a rock beside clear blue sea', caption: 'Lokrum Island, Croatia', x: 478, y: 352, w: 318, rot: 3, z: 2, ratio: '4 / 5', pos: 'center bottom' },
+  { src: '/images/mexico-city.jpg', alt: 'Ishan and a friend smiling in front of the Palacio de Bellas Artes at dusk', caption: 'Mexico City', x: 790, y: 372, w: 228, rot: -4.5, z: 4, ratio: '4 / 5', pos: 'center' },
 ];
 ---
 
@@ -56,7 +61,7 @@ const snaps = [
     <div class="card box" data-section="work">
       <span class="tab">Work so far</span>
       <ul class="list">
-        {jobs.map((j) => <li><span class="fr org">{j.org}</span><span class="muted role">{j.role}</span></li>)}
+        {jobs.map((j) => <li><span class="top"><span class="fr org">{j.org}</span><span class="place">{j.place}</span></span><span class="muted role">{j.role}</span></li>)}
       </ul>
     </div>
     {now.length > 0 && (
@@ -75,9 +80,9 @@ const snaps = [
 
   <section class="snaps" aria-labelledby="snaps">
     <h2 id="snaps" class="fr">Off the clock <span class="hw aside">(a few snapshots)</span></h2>
-    <div class="row">
+    <div class="wall" style={`--wall:${WALL_WIDTH} / ${WALL_HEIGHT}`}>
       {snaps.map((s) => (
-        <figure class="polaroid" style={`width:${s.width}px;transform:rotate(${s.rot})`}>
+        <figure class="polaroid" style={`--x:${pct(s.x, WALL_WIDTH)};--y:${pct(s.y, WALL_HEIGHT)};--w:${pct(s.w, WALL_WIDTH)};--px:${s.w}px;--rot:${s.rot}deg;--z:${s.z}`}>
           <img src={s.src} alt={s.alt} loading="lazy" style={`aspect-ratio:${s.ratio};object-position:${s.pos}`} />
           <figcaption>{s.caption}</figcaption>
         </figure>
@@ -102,6 +107,8 @@ const snaps = [
   .list li:last-child { border-bottom: 0; }
   .org { font-size: 19px; font-weight: 560; }
   .role { font-size: 15px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .place { padding: 2px 9px; border: 1.5px solid var(--ru); border-radius: 999px; font-size: 12.5px; line-height: 1.4; color: var(--mu); }
   .updated { margin: 8px 0 0; font-size: 22px; color: var(--mu); }
   dl { margin: 0; display: grid; gap: 12px; font-size: 17px; line-height: 1.5; }
   dt { font-weight: 600; }
@@ -115,5 +122,20 @@ const snaps = [
   .snaps { padding: 8px 0 64px; display: grid; gap: 28px; }
   .snaps h2 { margin: 0; font-size: 32px; }
   .aside { font-size: 24px; color: var(--mu); font-weight: 500; }
-  .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 36px 40px; padding-top: 8px; }
+  /* Phones: a loose zigzag. Tablets: a wrapped scatter. Desktop: the wall above. */
+  .wall { display: flex; flex-direction: column; padding-top: 8px; }
+  .wall .polaroid { transform: rotate(var(--rot)); z-index: var(--z); width: calc(var(--px) * .82); }
+  .wall .polaroid + .polaroid { margin-top: 14px; }
+  .wall .polaroid:nth-child(even) { align-self: flex-end; }
+  .wall .polaroid:nth-child(4n + 3) { margin-left: 7%; }
+  @media (min-width: 600px) and (max-width: 959px) {
+    .wall { flex-flow: row wrap; justify-content: center; align-items: center; gap: 18px 10px; }
+    .wall .polaroid + .polaroid { margin-top: 0; }
+    .wall .polaroid:nth-child(even) { align-self: center; }
+    .wall .polaroid:nth-child(4n + 3) { margin-left: 0; }
+  }
+  @media (min-width: 960px) {
+    .wall { display: block; position: relative; padding: 0; aspect-ratio: var(--wall); }
+    .wall .polaroid, .wall .polaroid + .polaroid, .wall .polaroid:nth-child(4n + 3) { position: absolute; left: var(--x); top: var(--y); width: var(--w); margin: 0; }
+  }
 </style>

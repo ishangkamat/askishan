@@ -20,8 +20,8 @@ const fullDate = (p: Post) => `${shortDate(p.data.date)} ${p.data.date.getUTCFul
 <BaseLayout>
   <section class="hero">
     <div class="hero-text">
-      <h1 class="fr">Hi, I’m Ishan. This is my <span class="hl">public-facing journal</span>.</h1>
-      <p class="intro">A place for thoughts that could belong on LinkedIn, Instagram or Substack: my work in tech, AI and marketing, the curiosities I can’t stop thinking about, and the odd story or poem. <a href="/about/">More about why</a>.</p>
+      <h1 class="fr">Hi, I’m Ishan. This is my <span class="hl">public journal</span>.</h1>
+      <p class="intro">A place for thoughts that could belong on LinkedIn, Instagram or Substack: my work in tech, AI and marketing, the curiosities I can’t stop thinking about, and the odd creative fiction piece. <a href="/about/">More about why</a>.</p>
       <nav class="section-pills" aria-label="Sections">
         {SECTIONS.map((s) => <a class="pill" data-section={s.id} href={sectionHref(s.id)}><span class="dot" style="width:10px;height:10px"></span>{s.label}</a>)}
       </nav>
