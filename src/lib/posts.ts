@@ -3,13 +3,15 @@ import type { SectionId } from './sections';
 
 export type Post = CollectionEntry<'posts'>;
 
-/** Published posts, newest first. Drafts show up in `npm run dev` only. */
+/** Published posts, newest first, with coming-soon placeholders after everything written. Drafts show up in `npm run dev` only. */
 export async function getPosts(section?: SectionId): Promise<Post[]> {
   const posts = await getCollection(
     'posts',
     ({ data }) => (import.meta.env.DEV || !data.draft) && (!section || data.section === section),
   );
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return posts.sort(
+    (a, b) => Number(a.data.soon) - Number(b.data.soon) || b.data.date.valueOf() - a.data.date.valueOf(),
+  );
 }
 
 /** The pinned piece for the home page: newest with `featured: true`, else the newest post. */
