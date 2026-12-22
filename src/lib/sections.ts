@@ -24,7 +24,7 @@ export const SECTIONS: Section[] = [
     numeral: 'Section I',
     blurb: 'Tech, AI and marketing, from the inside.',
     intro: 'Tech, AI and marketing. Topics from my work at Frugal today as Head of Growth, and from the companies before it, like Klaviyo, Tailscale and Vistaprint.',
-    photo: { src: '/images/work-suit.jpg', alt: 'Ishan in a navy suit and white shirt, hands in pockets, on a pale blue background', caption: 'Suited up, occasionally.', pos: 'center top', ratio: '4 / 5' },
+    photo: { src: '/images/frugal-booth.jpg', alt: 'Ishan sitting on the floor in front of the Frugal conference booth, smiling, holding up a flyer and reaching back to the counter', caption: 'Manning the Frugal booth.', pos: 'center bottom', ratio: '800 / 1352' },
   },
   {
     id: 'curiosities',
