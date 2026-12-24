@@ -170,3 +170,9 @@ a.card:hover { text-decoration: none; box-shadow: 0 1px 2px var(--sh), 0 10px 24
 .prose figure.diagram .accf { fill: var(--accent-curiosities); }
 .prose figure.diagram .mus { stroke: var(--mu); }
 .prose figure.diagram figcaption { margin-top: .4em; text-align: center; font-family: var(--hand); font-size: 22px; color: var(--mu); }
+
+/* Looping video in posts: <figure class="clip"><video muted loop playsinline controls data-autoplay …></video></figure>.
+   PostLayout starts it unless the reader prefers reduced motion. */
+.prose figure.clip { max-width: 520px; margin: 2em auto; }
+.prose figure.clip video { display: block; width: 100%; height: auto; border-radius: 6px; }
+.prose figure.clip figcaption { margin-top: .4em; text-align: center; font-family: var(--hand); font-size: 22px; color: var(--mu); }
