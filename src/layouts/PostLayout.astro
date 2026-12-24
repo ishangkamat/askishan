@@ -41,6 +41,16 @@ const mins = minutes(post.body);
   </article>
 </BaseLayout>
 
+<script>
+  // Looping clips start on their own unless the reader prefers reduced motion; the controls always work.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => {
+      v.muted = true;
+      v.play().catch(() => {});
+    });
+  }
+</script>
+
 <style>
   .article { max-width: var(--measure); margin: 0 auto; padding: 56px 24px 40px; }
   h1 { margin: 22px 0 16px; font-size: clamp(40px, 7vw, 64px); font-weight: 620; line-height: 1.03; letter-spacing: -.025em; }
