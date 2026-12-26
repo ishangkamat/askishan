@@ -44,7 +44,9 @@ export function longDate(date: Date): string {
 }
 
 export function minutes(body: string | undefined): number {
-  const words = (body ?? '').trim().split(/\s+/).filter(Boolean).length;
+  // Count words in the prose only: inline SVG and other HTML would inflate it.
+  const text = (body ?? '').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ');
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 230));
 }
 
